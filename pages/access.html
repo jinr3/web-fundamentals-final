@@ -7,13 +7,27 @@
 
         <title>To be determined</title>
 
-        <link rel="stylesheet" href="css/style.css">
-        <link rel="stylesheet" href="css/access.css">
+        <link rel="stylesheet" href="../css/access.css">
+        <link rel="stylesheet" href="../css/style.css">
     </head>
     <body>
-        <div class="">
-        <form class="container">
-            <button type="submit">Next</button>
+        <div class="container">
+        <form>
+            <div class="spacing">
+            <label for="email"><b>Email:</b></label>
+            <input type="email" name="email" placeholder="Enter Your Email Address">
+            </div>
+
+            <div class="spacing">
+            <label for="password"><b>Password:</b></label>
+            <input type="password" name="password" placeholder="Password">
+            </div>
+
+            <button type="submit" class="button">Login</button>
+
+            <hr> <p>or</p> <hr>
+
+            <a href="signin.html" class="button">Sign In</a>
         </form>
         </div>
     </body>
