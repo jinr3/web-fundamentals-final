@@ -1,14 +1,62 @@
+body{
+    background-color: #ffffff;
+    background-image: var(--bg-img);
 
-a{
-    display: inline-block;
-    text-decoration: none;
+    /* 2. Scale the image to cover the entire viewport without distortion */
+    background-size: cover;
+    
+    /* 3. Center the image so the most important part stays visible */
+    background-position: center;
+    
+    /* 4. Prevent the image from tiling/repeating if the screen is too large */
+    background-repeat: no-repeat;
+    
+    /* 5. (Optional but recommended) Lock the background in place while scrolling */
+    background-attachment: fixed;
+    
+    /* 6. Ensure the body takes up at least 100% of the Viewport Height */
+    min-height: 100vh;
+    margin: 0;
+   
 }
 
-.container{
-    padding: 15px;
+h3{
+    margin: 0 auto 0 auto;
+    text-align: center;
+}
+
+hr{
+    display: flex;
+    color: #d1d5db;
+    margin: 10px 10px 5px 5px;
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    flex-grow: 1;
+}
+
+span{
+    color: #d1d5db;
+}
+
+a{
+    text-align: center;
+    display: block;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.center_display{
     display: flex;
     align-items: center;
     justify-content: center;
+    min-height: 100vh;
+}
+
+.container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
     height: auto;
     width: 300px;
     border: 10px;
@@ -18,11 +66,14 @@ a{
 }
 
 .spacing{
+    margin-top: 15px;
     margin-bottom: 15px;
 }
 
 .button{
+    width: 100%;
     font-size: 15px;
+    font-weight: bold;
     color: white;
     padding: 10px;
     padding-left: 20px;
@@ -32,29 +83,42 @@ a{
     background-color: rgb(74, 140, 255);
 }
 
-hr{
-    display: inline-block;
-  width: 120px; /* Adjust length as needed */
-  overflow: auto;
-  color: #d1d5db;
-  opacity: 50%;
-    margin: 0;
-    margin-bottom: 3px;
+.button:hover{
+    background-color:rgb(52, 99, 181) ;
 }
+
+.hrspace{
+    margin: 15px;
+    display: flex;
+    align-items: center;
+}
+
 
 .inputbox{
     width: 100%;
     padding: 12px 16px;
     font-size: 16px; /* Prevents auto-zoom on iOS */
     color: #1f2937;
-  background-color: #ffffff;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  box-sizing: border-box; /* Includes padding in total width */
-
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-sizing: border-box; /* Includes padding in total width */
 }
 
 input:hover{
       border: 3px solid #d1d5db;
+}
 
+.guest{
+    text-decoration: underline;
+    text-decoration-color: #d1d5db ;
+    color: #d1d5db;
+    font-size: small;
+    margin: 10px;
+    margin-bottom: 5px;
+}
+
+.guest:hover{
+    color: #006aff;
+    text-decoration-color: #006aff;
 }
