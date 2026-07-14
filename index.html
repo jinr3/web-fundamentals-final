@@ -1,15 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaDrop - Home Page</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="css/index_css.css">
+</head>
+<body>
 
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Top Navigation Bar (Mobile View) -->
+    <nav class="top-bar">
+        <button id="menuBtn" class="hamburger-btn">☰</button>
+        <div class="nav-logo">NOVADROP</div>
+        <input type="text" id="topSearch" class="top-search" placeholder="Search Here">
+    </nav>
 
-        <title>To be determined</title>
-
-        <link rel="stylesheet" href="css/style.css">
-    </head>
-    <body>
+    <!-- The Slide-Out Sidebar Menu -->
+    <aside id="sideMenu" class="side-menu">
+        <div class="menu-header">
+            <button id="closeBtn" class="hamburger-btn">☰</button>
+            <div class="nav-logo">NOVADROP</div>
+        </div>
         
-    </body>
+        <div class="menu-links">
+            <a href="#">Home</a>
+            <a href="#">Search</a>
+            <a href="#">Account</a>
+            <a href="#">About Us</a>
+        </div>
+
+        <div class="menu-footer">
+            <div class="theme-toggle-container">
+                <span class="theme-label">Light / Dark Mode</span>
+                <label class="switch">
+                    <input type="checkbox" id="themeToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <p>&copy; 2026 NovaDrop</p>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main>
+        <h2 class="section-title">Featured Releases</h2>
+        
+        <!-- The Game Grid -->
+        <div class="game-grid" id="gameContainer">
+        </div>
+    </main>
+
+    <script src="js/index_js.js"></script>
+</body>
 </html>
