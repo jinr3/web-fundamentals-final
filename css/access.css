@@ -3,11 +3,14 @@ a{
     display: inline-block;
     text-decoration: none;
 }
+
 .container{
     padding: 15px;
-    display: inline-block;
+    display: flex;
     align-items: center;
     justify-content: center;
+    height: auto;
+    width: 300px;
     border: 10px;
     border-radius: 10px;
     background-color:white;
@@ -19,10 +22,39 @@ a{
 }
 
 .button{
+    font-size: 15px;
+    color: white;
     padding: 10px;
     padding-left: 20px;
     padding-right: 20px;
     border: 5px;
     border-radius: 30px;
     background-color: rgb(74, 140, 255);
+}
+
+hr{
+    display: inline-block;
+  width: 120px; /* Adjust length as needed */
+  overflow: auto;
+  color: #d1d5db;
+  opacity: 50%;
+    margin: 0;
+    margin-bottom: 3px;
+}
+
+.inputbox{
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 16px; /* Prevents auto-zoom on iOS */
+    color: #1f2937;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  box-sizing: border-box; /* Includes padding in total width */
+
+}
+
+input:hover{
+      border: 3px solid #d1d5db;
+
 }

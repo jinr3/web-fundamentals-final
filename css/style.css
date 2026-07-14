@@ -5,3 +5,7 @@
     --card-bg: #ffffff;
     --nav-bg: #e1e1e1;
 }
+
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
