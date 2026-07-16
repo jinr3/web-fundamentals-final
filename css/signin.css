@@ -1,0 +1,12 @@
+.back{
+    display: inline-block;
+    justify-items: right;
+    text-decoration: none;
+    color: #d1d5db;
+}
+
+.back:hover{
+    text-decoration: underline;
+    color: #006aff;
+    text-decoration-color: #006aff;
+}
