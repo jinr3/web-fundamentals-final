@@ -1,28 +1,23 @@
-/* --- Upgraded Color Palette & Gradients --- */
 :root {
-    /* Richer, lighter dark mode instead of flat black */
-    --bg-color: #13131f; 
-    --bg-gradient: radial-gradient(circle at top center, #202030 0%, #0d0d14 100%);
-    --surface-color: #1c1c28;
-    --card-color: #252538;
-    --primary-color: #00e5ff;
-    --text-color: #f8fafc;
-    --muted-color: #94a3b8;
-    --glow-color: rgba(0, 229, 255, 0.4);
+    --bg-base: #0f1015;
+    --bg-panel: #1a1b23;
+    --accent: #ff4655; /* Sharp esports red/coral */
+    --accent-hover: #ff6b77;
+    --text-main: #ece8e1;
+    --text-muted: #8b8c94;
+    --border-color: #2a2b36;
 }
 
 body.light-mode {
-    --bg-color: #f0f4ff;
-    --bg-gradient: radial-gradient(circle at top center, #ffffff 0%, #e2e8f0 100%);
-    --surface-color: #ffffff;
-    --card-color: #f8fafc;
-    --primary-color: #0066cc;
-    --text-color: #0f172a;
-    --muted-color: #64748b;
-    --glow-color: rgba(0, 102, 204, 0.3);
+    --bg-base: #E2E8F0;
+    --bg-panel: #F1F5F9; 
+    --accent: #0EA5E9; 
+    --accent-hover: #0284C7;
+    --text-main: #0F172A; 
+    --text-muted: #64748B; 
+    --border-color: #CBD5E1; 
 }
 
-/* --- Base Setup --- */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -30,132 +25,126 @@ body.light-mode {
 }
 
 body {
-    /* Using the new sleek Exo 2 font */
     font-family: 'Exo 2', sans-serif;
-    background: var(--bg-color);
-    background-image: var(--bg-gradient);
-    color: var(--text-color);
-    min-height: 100vh;
-    transition: background 0.3s, color 0.3s;
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Using the new futuristic Orbitron font for headings */
-h1, h2, h3, .nav-logo {
+h1, h2, h3, .nav__brand {
     font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
 }
 
-/* --- Top Bar --- */
-.top-bar {
+/* Navbar */
+.navbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 1rem 1.5rem;
-    background-color: rgba(28, 28, 40, 0.8); /* Semi-transparent */
-    backdrop-filter: blur(10px); /* Glassmorphism blur effect */
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: var(--bg-panel);
+    border-bottom: 1px solid var(--border-color);
     position: sticky;
     top: 0;
-    z-index: 900;
+    z-index: 50;
 }
 
-.hamburger-btn {
-    background: none;
+.nav__toggle {
+    background: transparent;
     border: none;
-    color: var(--text-color);
-    font-size: 1.8rem;
+    color: var(--text-main);
     cursor: pointer;
-    transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.hamburger-btn:hover {
-    color: var(--primary-color);
-    transform: scale(1.1);
-}
-
-.nav-logo {
-    font-size: 1.6rem;
-    color: var(--primary-color);
-    letter-spacing: 2px;
-    text-shadow: 0 0 10px var(--glow-color);
-}
-
-.top-search {
-    background-color: var(--card-color);
-    border: 1px solid var(--muted-color);
-    color: var(--text-color);
-    padding: 0.5rem 1rem;
-    border-radius: 30px;
-    width: 140px;
-    font-family: 'Exo 2', sans-serif;
-    transition: all 0.3s ease;
-}
-
-.top-search:focus {
-    outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 12px var(--glow-color);
-    width: 180px; /* Expands slightly when typing */
-}
-
-/* --- Sliding Sidebar Menu --- */
-.side-menu {
-    position: fixed;
-    top: 0;
-    left: -300px;
-    width: 300px;
-    height: 100vh;
-    background-color: var(--surface-color);
-    display: flex;
-    flex-direction: column;
-    transition: left 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1); /* Smooth bouncy slide */
-    z-index: 1000;
-    border-right: 1px solid rgba(255, 255, 255, 0.05);
-    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
-}
-
-.side-menu.open {
-    left: 0; 
-}
-
-.menu-header {
     display: flex;
     align-items: center;
-    padding: 1.5rem;
-    gap: 1.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    justify-content: center;
+    transition: color 0.2s ease;
 }
 
-.menu-links {
+.nav__toggle:hover {
+    color: var(--accent);
+}
+
+.nav__brand {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    font-weight: 900;
+}
+
+.search-input {
+    background-color: var(--bg-base);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 0.5rem 1rem;
+    border-radius: 4px; /* Sharp corners instead of pills */
+    font-family: inherit;
+    width: 160px;
+    transition: border-color 0.2s;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -320px;
+    width: 320px;
+    height: 100vh;
+    background-color: var(--bg-panel);
     display: flex;
     flex-direction: column;
-    padding: 2.5rem 2rem;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 100;
+    border-right: 1px solid var(--border-color);
+}
+
+.sidebar.open {
+    transform: translateX(320px);
+}
+
+.sidebar__header {
+    display: flex;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar__nav {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.5rem;
     flex: 1;
 }
 
-/* --- The Missing Hover Animations for Links --- */
-.menu-links a {
-    color: var(--text-color);
+.sidebar__nav a {
+    color: var(--text-muted);
     text-decoration: none;
-    font-size: 1.3rem;
-    font-weight: 500;
-    margin-bottom: 1.8rem;
-    transition: all 0.3s ease; /* Enables the smooth animation */
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 4px;
+    transition: all 0.2s;
 }
 
-.menu-links a:hover {
-    color: var(--primary-color);
-    text-shadow: 0 0 12px var(--glow-color);
-    transform: translateX(10px); /* Slides the text to the right on hover */
+.sidebar__nav a:hover, .sidebar__nav a.active {
+    color: var(--text-main);
+    background-color: var(--bg-base);
+    border-left: 4px solid var(--accent);
 }
 
-/* Sidebar Footer (Theme Toggle) */
-.menu-footer {
-    padding: 1.5rem 2rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    background-color: rgba(0,0,0,0.1);
+.sidebar__footer {
+    padding: 1.5rem;
+    border-top: 1px solid var(--border-color);
 }
 
-.theme-toggle-container {
+/* Custom Theme Toggle (Sun & Moon) */
+.theme-switch-wrapper {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -163,15 +152,13 @@ h1, h2, h3, .nav-logo {
     font-weight: 500;
 }
 
-/* Toggle Switch */
-.switch {
+.theme-switch {
     position: relative;
-    display: inline-block;
-    width: 52px;
-    height: 26px;
+    width: 64px;
+    height: 32px;
 }
 
-.switch input {
+.theme-switch input {
     opacity: 0;
     width: 0;
     height: 0;
@@ -181,89 +168,197 @@ h1, h2, h3, .nav-logo {
     position: absolute;
     cursor: pointer;
     top: 0; left: 0; right: 0; bottom: 0;
-    background-color: var(--muted-color);
-    border-radius: 26px;
+    /* Dark mode default background (Dark Navy) */
+    background-color: #1a2b3c;
+    border-radius: 32px;
     transition: 0.4s;
 }
 
 .slider:before {
     position: absolute;
     content: "";
-    height: 18px; width: 18px;
-    left: 4px; bottom: 4px;
-    background-color: white;
+    height: 24px;
+    width: 24px;
+    left: 4px;
+    bottom: 4px;
+    /* Dark mode circle (Light Blue) */
+    background-color: #5699df;
     border-radius: 50%;
     transition: 0.4s;
+    /* Injected Moon SVG */
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'%3E%3Cpath d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'/%3E%3C/svg%3E");
+    background-size: 14px;
+    background-position: center;
+    background-repeat: no-repeat;
     box-shadow: 0 2px 5px rgba(0,0,0,0.3);
 }
 
+/* Light Mode (When switch is checked) */
 input:checked + .slider {
-    background-color: var(--primary-color);
+    /* Light mode background (Pale Yellow) */
+    background-color: #8f8f8f;
 }
 
 input:checked + .slider:before {
-    transform: translateX(26px);
+    transform: translateX(32px);
+    /* Light mode circle (Golden Yellow) */
+    background-color: #c6c5c3;
+    /* Injected Sun SVG */
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='5' fill='%23ffffff'/%3E%3Cline x1='12' y1='1' x2='12' y2='3'/%3E%3Cline x1='12' y1='21' x2='12' y2='23'/%3E%3Cline x1='4.22' y1='4.22' x2='5.64' y2='5.64'/%3E%3Cline x1='18.36' y1='18.36' x2='19.78' y2='19.78'/%3E%3Cline x1='1' y1='12' x2='3' y2='12'/%3E%3Cline x1='21' y1='12' x2='23' y2='12'/%3E%3Cline x1='4.22' y1='19.78' x2='5.64' y2='18.36'/%3E%3Cline x1='18.36' y1='5.64' x2='19.78' y2='4.22'/%3E%3C/svg%3E");
+    background-size: 15px;
 }
 
-/* --- Main Layout & Grid --- */
-main {
+/* Main Content */
+.container {
     padding: 2rem 1.5rem;
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
 }
 
-.section-title {
-    margin-bottom: 2rem;
-    font-size: 2rem;
-    letter-spacing: 1px;
-    border-left: 4px solid var(--primary-color);
-    padding-left: 1rem;
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
 }
 
-.game-grid {
+.title-accent {
+    font-size: 1.75rem;
+    white-space: nowrap;
+}
+
+.header-line {
+    height: 1px;
+    width: 100%;
+    background-color: var(--border-color);
+}
+
+.grid-layout {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2rem;
 }
 
 /* --- Premium Game Card Upgrade --- */
 .game-card {
-    background: linear-gradient(145deg, var(--card-color) 0%, var(--surface-color) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 16px; /* Smoother, more modern corners */
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 8px; /* Slightly softer corners */
     overflow: hidden;
-    text-align: center;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-    /* This creates the bouncy 3D hover effect */
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
 }
 
 .game-card:hover {
-    transform: translateY(-10px) scale(1.03); /* Pops up and grows slightly */
-    border-color: var(--primary-color);
-    box-shadow: 0 15px 30px var(--glow-color);
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05); /* Subtle shadow for depth */
+}
+
+/* Image Wrapper & Floating Badge */
+.card-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 160px;
 }
 
 .game-image {
     width: 100%;
-    height: 180px;
+    height: 100%;
     object-fit: cover;
-    border-bottom: 2px solid rgba(0, 229, 255, 0.2);
+    border-bottom: 1px solid var(--border-color);
 }
 
+.genre-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(15, 23, 42, 0.85); /* Dark, semi-transparent badge */
+    color: #F8FAFC;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    backdrop-filter: blur(4px);
+}
+
+/* Card Content Area */
 .game-info {
-    padding: 1.2rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 }
 
 .game-title {
-    font-size: 1.3rem;
-    margin-bottom: 0.5rem;
-    color: var(--text-color);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 1.25rem;
 }
 
-/* PC/Desktop Search Bar Adjustment */
+/* Price & Button Row */
+.game-bottom-row {
+    margin-top: auto; /* Pushes this row to the very bottom of the card */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.game-price {
+    font-size: 1.1rem;
+    font-family: 'Orbitron', sans-serif; /* Use the futuristic font for numbers */
+    color: var(--text-main);
+    font-weight: 900;
+}
+
+.card-btn {
+    background-color: var(--bg-base);
+    color: var(--accent);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.card-btn:hover {
+    background-color: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+}
+
+.game-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.game-image {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    background-color: var(--bg-base);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.game-info {
+    padding: 1.25rem;
+}
+
+.game-title {
+    font-size: 1.1rem;
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
 @media (min-width: 768px) {
-    .top-search { width: 300px; }
-    .top-search:focus { width: 350px; }
-    main { padding: 3rem 2rem; }
+    .search-input { width: 280px; }
+    .search-input:focus { width: 320px; }
+    .container { padding: 3rem 2.5rem; }
 }
