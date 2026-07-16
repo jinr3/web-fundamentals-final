@@ -3,57 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NovaDrop - Home Page</title>
+    <title>NovaDrop | Store</title>
     
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
-    
-    <!-- CSS Link -->
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/index_css.css">
 </head>
 <body>
 
-    <!-- Top Navigation Bar (Mobile View) -->
-    <nav class="top-bar">
-        <button id="menuBtn" class="hamburger-btn">☰</button>
-        <div class="nav-logo">NOVADROP</div>
-        <input type="text" id="topSearch" class="top-search" placeholder="Search Here">
+    <nav class="navbar">
+        <button id="menuBtn" class="nav__toggle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <div class="nav__brand">NOVADROP</div>
+        <div class="search-wrapper">
+            <input type="text" id="topSearch" class="search-input" placeholder="Search store...">
+        </div>
     </nav>
 
-    <!-- The Slide-Out Sidebar Menu -->
-    <aside id="sideMenu" class="side-menu">
-        <div class="menu-header">
-            <button id="closeBtn" class="hamburger-btn">☰</button>
-            <div class="nav-logo">NOVADROP</div>
+    <aside id="sideMenu" class="sidebar">
+        <div class="sidebar__header">
+            <button id="closeBtn" class="nav__toggle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+            <div class="nav__brand">NOVADROP</div>
         </div>
         
-        <div class="menu-links">
-            <a href="#">Home</a>
-            <a href="#">Search</a>
+        <nav class="sidebar__nav">
+            <a href="#" class="active">Store</a>
+            <a href="#">Library</a>
             <a href="#">Account</a>
-            <a href="#">About Us</a>
-        </div>
+            <a href="#">Settings</a>
+        </nav>
 
-        <div class="menu-footer">
-            <div class="theme-toggle-container">
-                <span class="theme-label">Light / Dark Mode</span>
-                <label class="switch">
+        <div class="sidebar__footer">
+            <div class="theme-switch-wrapper">
+                <span>Theme</span>
+                <label class="theme-switch">
                     <input type="checkbox" id="themeToggle">
                     <span class="slider"></span>
                 </label>
             </div>
-            <p>&copy; 2026 NovaDrop</p>
+            <small>&copy; 2026 NovaDrop</small>
         </div>
     </aside>
 
-    <!-- Main Content Area -->
-    <main>
-        <h2 class="section-title">Featured Releases</h2>
+    <main class="container">
+        <div class="page-header">
+            <h2 class="title-accent">Featured Releases</h2>
+            <div class="header-line"></div>
+        </div>
         
-        <!-- The Game Grid -->
-        <div class="game-grid" id="gameContainer">
+        <div class="grid-layout" id="gameContainer">
+            <!-- JS injects cards here -->
         </div>
     </main>
 
