@@ -7,7 +7,7 @@
     --text-main: #ece8e1;
     --text-muted: #8b8c94;
     --border-color: #2a2b36;
-    --guest-color: #d1d5db;
+    --guest-color: #6aa7fe;
 }
 
 body.light-mode {
@@ -19,10 +19,11 @@ body.light-mode {
     --text-main: #0F172A; 
     --text-muted: #64748B; 
     --border-color: #CBD5E1; 
-    --guest-color: #6aa7fe;
 }
 
 body{
+    display:flex;
+    flex-direction: column;
     background-image: var(--bg-img);
     background-color: var(--bg-base);
 
@@ -64,7 +65,7 @@ hr{
 }
 
 span{
-    color: #d1d5db;
+    color: #a5a8ad;
 }
 
 a{
@@ -83,12 +84,14 @@ a{
 
 .container{
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 15px;
-    height: auto;
-    width: 300px;
-    border: 10px;
+    padding: 20px;
+    min-height: 420px;
+    width: min(90vw, 370px);
+    max-width: 100%;
+    box-sizing: border-box;
     border-radius: 10px;
     background-color: var(--bg-panel);
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
@@ -122,7 +125,6 @@ a{
     align-items: center;
 }
 
-
 .inputbox{
     width: 100%;
     padding: 12px 16px;
@@ -132,6 +134,12 @@ a{
     border: 1px solid #d1d5db;
     border-radius: 8px;
     box-sizing: border-box; /* Includes padding in total width */
+}
+
+.inputbox:focus, .inputbox:active {
+    outline: none;
+    border-color: #3b82f6; /* Blue border on focus */
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2); /* Subtle blue glow */
 }
 
 input:hover{
@@ -147,7 +155,8 @@ input:hover{
     margin-bottom: 5px;
 }
 
-.guest:hover{
+.guest:hover, .inline-block:hover{
+    text-decoration: underline;
     color: #b83dff;
     text-decoration-color: #b83dff;
 }
