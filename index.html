@@ -15,15 +15,12 @@
 </head>
 <body>
 
-    <!-- --- 1. NAVBAR --- -->
+    <!-- --- 1. NAVBAR (Search box removed) --- -->
     <nav class="navbar">
         <button id="menuBtn" class="nav__toggle">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
         </button>
         <div class="nav__brand">NOVADROP</div>
-        <div class="search-wrapper">
-            <input type="text" id="topSearch" class="search-input" placeholder="Search store...">
-        </div>
     </nav>
 
     <!-- --- 2. SIDEBAR MENU --- -->
@@ -57,57 +54,73 @@
     <!-- --- 3. MAIN STORE CONTENT --- -->
     <main class="container">
         
-        <!-- Featured Release Carousel Section -->
         <div class="page-header">
-            <h2 class="title-accent">Featured Release</h2>
+            <h2 class="title-accent">NEW RELEASE</h2>
             <div class="header-line"></div>
         </div>
+        
         <div id="featuredContainer" class="featured-wrapper">
             <!-- JavaScript injects the massive Hero Banner here -->
         </div>
 
-        <!-- FPS Games Section -->
-        <div class="page-header category-header">
-            <h2 class="title-accent">FPS</h2>
-            <div class="header-line"></div>
-        </div>
-        <div class="category-row" id="fpsContainer">
-            <!-- JavaScript injects FPS games here -->
-        </div>
+        <!-- --- 4. GAME CATALOGUE SEARCH PANEL --- -->
+        <section id="catalogue-section" class="panel">
+            <div class="catalogue-controls">
+                <div class="control-group">
+                    <label for="searchInput">Search by title</label>
+                    <input type="text" id="searchInput" placeholder="e.g. Neon Phantom">
+                </div>
 
-        <!-- RPG Games Section -->
-        <div class="page-header category-header">
-            <h2 class="title-accent">RPG</h2>
-            <div class="header-line"></div>
-        </div>
-        <div class="category-row" id="rpgContainer">
-            <!-- JavaScript injects RPG games here -->
-        </div>
+                <div class="control-group">
+                    <label for="genreFilter">Genre</label>
+                    <select id="genreFilter">
+                        <option value="all">All Genres</option>
+                        <option value="FPS">FPS</option>
+                        <option value="RPG">RPG</option>
+                        <option value="Simulation">Simulation</option>
+                    </select>
+                </div>
 
-        <!-- Simulation Games Section -->
-        <div class="page-header category-header">
-            <h2 class="title-accent">Simulation</h2>
-            <div class="header-line"></div>
-        </div>
-        <div class="category-row" id="simContainer">
-            <!-- JavaScript injects Simulation games here -->
-        </div>
+                <div class="control-group">
+                    <label for="platformFilter">Platform</label>
+                    <select id="platformFilter">
+                        <option value="all">All Platforms</option>
+                        <option value="Windows">Windows</option>
+                        <option value="Mac">Mac</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="sortSelect">Sort by</label>
+                    <select id="sortSelect">
+                        <option value="default">Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="title-asc">Title: A–Z</option>
+                        <option value="title-desc">Title: Z–A</option>
+                    </select>
+                </div>
+            </div>
+
+            <p id="resultsCount" class="results-count"></p>
+            
+            <div id="catalogueGrid" class="category-row"></div>
+            
+            <p id="emptyState" class="empty-state" style="display: none;">
+                No games match your search criteria. Try adjusting your filters.
+            </p>
+        </section>
 
     </main>
 
-    <!-- --- 4. GAME DETAILS POP-UP MODAL --- -->
-    <!-- This stays completely invisible until a user clicks a "View" button -->
+    <!-- --- 5. GAME DETAILS POP-UP MODAL --- -->
     <div id="gameModal" class="modal-overlay">
         <div class="modal-content">
             <button id="closeModalBtn" class="modal-close">&times;</button>
             <div class="modal-layout">
-                
-                <!-- Left Column: Image -->
                 <div class="modal-image-col">
                     <img id="modalImage" src="" alt="Game Image">
                 </div>
-                
-                <!-- Right Column: Game Info & Stats -->
                 <div class="modal-info-col">
                     <h2 id="modalTitle" class="modal-title">Game Title</h2>
                     <span id="modalGenre" class="genre-badge modal-badge">Genre</span>
@@ -133,11 +146,11 @@
                         <button class="cart-btn">🛒 Add to cart</button>
                     </div>
                 </div>
-                
             </div>
         </div>
     </div>
 
+    <!-- Link to JavaScript -->
     <script src="js/index_js.js"></script>
 </body>
 </html>

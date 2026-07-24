@@ -4,13 +4,18 @@ const closeBtn = document.getElementById("closeBtn");
 const sideMenu = document.getElementById("sideMenu");
 const themeToggle = document.getElementById("themeToggle");
 
-menuBtn.addEventListener("click", () => sideMenu.classList.add("open"));
-closeBtn.addEventListener("click", () => sideMenu.classList.remove("open"));
+if (menuBtn) menuBtn.addEventListener("click", () => sideMenu.classList.add("open"));
+if (closeBtn) closeBtn.addEventListener("click", () => sideMenu.classList.remove("open"));
 
-themeToggle.addEventListener("change", () => {
-    if (themeToggle.checked) document.body.classList.add("light-mode");
-    else document.body.classList.remove("light-mode");
-});
+if (themeToggle) {
+    themeToggle.addEventListener("change", () => {
+        if (themeToggle.checked) {
+            document.body.classList.add("light-mode");
+        } else {
+            document.body.classList.remove("light-mode");
+        }
+    });
+}
 
 
 // --- 2. Game Data ---
@@ -48,22 +53,20 @@ const featuredGames = [
     }
 ];
 
-// Expanded game list (Now with Review Stats for the Modal!)
+// Master game list for the search catalogue
 const gameList = [
-    { title: "Neon Phantom", genre: "FPS", price: 23.99, description: "A fast-paced cyberpunk shooter set in neon-soaked arenas.", rating: "4.8", posReviews: "12,450", negReviews: "340" },
-    { title: "Omega Strike", genre: "FPS", price: 20.00, description: "Intense team-based tactical combat in futuristic space stations.", rating: "4.5", posReviews: "8,200", negReviews: "950" },
-    { title: "Apex Protocol", genre: "FPS", price: 13.50, description: "Hunt or be hunted in this high-stakes extraction shooter.", rating: "4.0", posReviews: "3,100", negReviews: "1,200" },
-    
-    { title: "Against the Storm", genre: "RPG", price: 8.99, description: "Fantasy, Strategy, Management, City builder.", rating: "4.6", posReviews: "9,050", negReviews: "420" },
-    { title: "Skyrim Anniversary", genre: "RPG", price: 16.49, description: "Open World, RPG, Dragons, Magic.", rating: "4.9", posReviews: "350k+", negReviews: "12k" },
-    { title: "Hollow Echoes", genre: "RPG", price: 13.99, description: "Uncover the mysteries of a hauntingly beautiful cavern system.", rating: "4.4", posReviews: "4,600", negReviews: "530" },
-    
-    { title: "Colony Builder", genre: "Simulation", price: 16.99, description: "Manage resources and survive on a harsh alien planet.", rating: "4.2", posReviews: "5,100", negReviews: "890" },
-    { title: "Aero Flight", genre: "Simulation", price: 53.99, description: "The most realistic civilian flight simulator ever created.", rating: "4.7", posReviews: "18,200", negReviews: "1,100" }
+    { title: "Neon Phantom", genre: "FPS", platform: "Windows", price: 23.99, description: "A fast-paced cyberpunk shooter set in neon-soaked arenas.", rating: "4.8", posReviews: "12,450", negReviews: "340" },
+    { title: "Omega Strike", genre: "FPS", platform: "Windows", price: 20.00, description: "Intense team-based tactical combat in futuristic space stations.", rating: "4.5", posReviews: "8,200", negReviews: "950" },
+    { title: "Apex Protocol", genre: "FPS", platform: "Mac", price: 13.50, description: "Hunt or be hunted in this high-stakes extraction shooter.", rating: "4.0", posReviews: "3,100", negReviews: "1,200" },
+    { title: "Against the Storm", genre: "RPG", platform: "Windows", price: 8.99, description: "Fantasy, Strategy, Management, City builder.", rating: "4.6", posReviews: "9,050", negReviews: "420" },
+    { title: "Skyrim Anniversary", genre: "RPG", platform: "Windows", price: 16.49, description: "Open World, RPG, Dragons, Magic.", rating: "4.9", posReviews: "350k+", negReviews: "12k" },
+    { title: "Hollow Echoes", genre: "RPG", platform: "Mac", price: 13.99, description: "Uncover the mysteries of a hauntingly beautiful cavern system.", rating: "4.4", posReviews: "4,600", negReviews: "530" },
+    { title: "Colony Builder", genre: "Simulation", platform: "Windows", price: 16.99, description: "Manage resources and survive on a harsh alien planet.", rating: "4.2", posReviews: "5,100", negReviews: "890" },
+    { title: "Aero Flight", genre: "Simulation", platform: "Windows", price: 53.99, description: "The most realistic civilian flight simulator ever created.", rating: "4.7", posReviews: "18,200", negReviews: "1,100" }
 ];
 
 
-// --- 3. Rendering Logic ---
+// --- 3. Hero Carousel Logic ---
 let currentFeature = 0;
 
 window.nextFeature = function() {
@@ -81,9 +84,10 @@ window.goToFeature = function(index) {
     renderFeatured();
 };
 
-// Build the Featured Carousel
 function renderFeatured() {
     const container = document.getElementById("featuredContainer");
+    if (!container) return;
+    
     const game = featuredGames[currentFeature];
     
     let dotsHTML = '';
@@ -125,43 +129,82 @@ function renderFeatured() {
     `;
 }
 
-// Render the Bottom Categories
-function renderCategory(genre, containerId) {
-    const container = document.getElementById(containerId);
-    if (!container) return;
-    container.innerHTML = ""; 
 
-    const filtered = gameList.filter(g => g.genre === genre);
+// --- 4. Catalogue Search, Filter & Sort Logic ---
+const searchInput = document.getElementById("searchInput");
+const genreFilter = document.getElementById("genreFilter");
+const platformFilter = document.getElementById("platformFilter");
+const sortSelect = document.getElementById("sortSelect");
+const catalogueGrid = document.getElementById("catalogueGrid");
+const emptyState = document.getElementById("emptyState");
+const resultsCount = document.getElementById("resultsCount");
 
-    filtered.forEach(game => {
-        const displayPrice = game.price === 0 ? "Free" : "$" + game.price.toFixed(2);
+function updateCatalogue() {
+    if (!catalogueGrid) return;
+
+    const query = searchInput ? searchInput.value.toLowerCase() : "";
+    const genre = genreFilter ? genreFilter.value : "all";
+    const platform = platformFilter ? platformFilter.value : "all";
+    const sortBy = sortSelect ? sortSelect.value : "default";
+
+    // Filter games
+    let filteredGames = gameList.filter(game => {
+        const matchesTitle = game.title.toLowerCase().includes(query);
+        const matchesGenre = genre === "all" || game.genre === genre;
+        const matchesPlatform = platform === "all" || game.platform === platform;
+        return matchesTitle && matchesGenre && matchesPlatform;
+    });
+
+    // Sort games
+    if (sortBy === "price-asc") filteredGames.sort((a, b) => a.price - b.price);
+    if (sortBy === "price-desc") filteredGames.sort((a, b) => b.price - a.price);
+    if (sortBy === "title-asc") filteredGames.sort((a, b) => a.title.localeCompare(b.title));
+    if (sortBy === "title-desc") filteredGames.sort((a, b) => b.title.localeCompare(a.title));
+
+    // Render results
+    catalogueGrid.innerHTML = "";
+    
+    if (filteredGames.length === 0) {
+        catalogueGrid.style.display = "none";
+        if (emptyState) emptyState.style.display = "block";
+        if (resultsCount) resultsCount.innerText = "0 results found.";
+    } else {
+        catalogueGrid.style.display = "grid";
+        if (emptyState) emptyState.style.display = "none";
+        if (resultsCount) resultsCount.innerText = `Showing ${filteredGames.length} result${filteredGames.length > 1 ? 's' : ''}.`;
         
-        const cardHTML = `
-            <div class="game-card">
-                <div class="card-image-wrapper">
-                    <img src="https://placehold.co/400x250/1E293B/0EA5E9?text=${game.title.replace(/ /g, '+')}" alt="${game.title}" class="game-image">
-                    <span class="genre-badge">${game.genre}</span>
-                </div>
-                <div class="game-info">
-                    <h3 class="game-title">${game.title}</h3>
-                    <div class="game-bottom-row">
-                        <span class="game-price">${displayPrice}</span>
-                        <button class="card-btn" onclick="openModal('${game.title}')">View</button>
+        filteredGames.forEach(game => {
+            const displayPrice = game.price === 0 ? "Free" : "$" + game.price.toFixed(2);
+            catalogueGrid.innerHTML += `
+                <div class="game-card">
+                    <div class="card-image-wrapper">
+                        <img src="https://placehold.co/400x250/1E293B/0EA5E9?text=${game.title.replace(/ /g, '+')}" alt="${game.title}" class="game-image">
+                        <span class="genre-badge">${game.genre}</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">${game.title}</h3>
+                        <div class="game-bottom-row">
+                            <span class="game-price">${displayPrice}</span>
+                            <button class="card-btn" onclick="openModal('${game.title}')">View</button>
+                        </div>
                     </div>
                 </div>
-            </div>
-        `;
-        container.innerHTML += cardHTML;
-    });
+            `;
+        });
+    }
 }
 
+if (searchInput) searchInput.addEventListener("input", updateCatalogue);
+if (genreFilter) genreFilter.addEventListener("change", updateCatalogue);
+if (platformFilter) platformFilter.addEventListener("change", updateCatalogue);
+if (sortSelect) sortSelect.addEventListener("change", updateCatalogue);
 
-// --- 4. MODAL POP-UP LOGIC ---
+
+// --- 5. Modal Pop-Up Logic ---
 window.openModal = function(gameTitle) {
     const game = gameList.find(g => g.title === gameTitle);
     if(!game) return;
 
-    // Inject data into the modal elements
     document.getElementById("modalTitle").innerText = game.title;
     document.getElementById("modalGenre").innerText = game.genre;
     document.getElementById("modalDesc").innerText = game.description;
@@ -171,25 +214,25 @@ window.openModal = function(gameTitle) {
     document.getElementById("modalPrice").innerText = game.price === 0 ? "Free" : "$" + game.price.toFixed(2);
     document.getElementById("modalImage").src = `https://placehold.co/600x400/1E293B/0EA5E9?text=${game.title.replace(/ /g, '+')}`;
 
-    // Display the modal
     document.getElementById("gameModal").classList.add("active");
 };
 
 window.closeModal = function() {
-    document.getElementById("gameModal").classList.remove("active");
+    const modal = document.getElementById("gameModal");
+    if (modal) modal.classList.remove("active");
 };
 
-// Listeners to close the modal
-document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+const closeModalBtn = document.getElementById("closeModalBtn");
+if (closeModalBtn) closeModalBtn.addEventListener("click", closeModal);
+
 window.addEventListener("click", function(event) {
-    if (event.target === document.getElementById("gameModal")) {
+    const modal = document.getElementById("gameModal");
+    if (event.target === modal) {
         closeModal();
     }
 });
 
 
-// --- 5. Initialize Page ---
+// --- 6. Initialize Page ---
 renderFeatured();
-renderCategory("FPS", "fpsContainer"); 
-renderCategory("RPG", "rpgContainer");
-renderCategory("Simulation", "simContainer");
+updateCatalogue();

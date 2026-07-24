@@ -511,3 +511,84 @@ body.light-mode .navbar .search-input { background-color: #1E293B; border-color:
     padding-top: 1.5rem;
     border-top: 1px solid var(--border-color);
 }
+/* --- 10. CATALOGUE SEARCH PANEL --- */
+.panel {
+    background-color: rgba(26, 27, 35, 0.5); /* Semi-transparent panel to blend with background */
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    margin-top: 0;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+}
+
+.catalogue-controls {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.control-group label {
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text-main);
+}
+
+.control-group input,
+.control-group select {
+    font-family: inherit;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+}
+
+.control-group input:focus,
+.control-group select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2);
+}
+
+.results-count {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 3rem 0;
+    font-size: 1.1rem;
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+    border: 1px dashed var(--border-color);
+}
+
+/* Make it responsive for mobile */
+@media (max-width: 1024px) {
+    .catalogue-controls { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+    .catalogue-controls { grid-template-columns: 1fr; }
+}
+#catalogue-section.panel {
+    margin-top: 3rem;
+}
