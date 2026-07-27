@@ -10,12 +10,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
     
-    <!-- Link to our CSS file -->
     <link rel="stylesheet" href="css/index_css.css">
 </head>
 <body>
 
-    <!-- --- 1. NAVBAR (Search box removed) --- -->
+    <!-- --- 1. NAVBAR --- -->
     <nav class="navbar">
         <button id="menuBtn" class="nav__toggle">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
@@ -23,7 +22,7 @@
         <div class="nav__brand">NOVADROP</div>
     </nav>
 
-    <!-- --- 2. SIDEBAR MENU --- -->
+    <!-- --- 2. SIDEBAR MENU (Updated Links) --- -->
     <aside id="sideMenu" class="sidebar">
         <div class="sidebar__header">
             <button id="closeBtn" class="nav__toggle">
@@ -34,9 +33,7 @@
         
         <nav class="sidebar__nav">
             <a href="#" class="active">Store</a>
-            <a href="#">Library</a>
-            <a href="#">Account</a>
-            <a href="#">Settings</a>
+            <a href="#">About Us</a>
         </nav>
 
         <div class="sidebar__footer">
@@ -103,9 +100,7 @@
             </div>
 
             <p id="resultsCount" class="results-count"></p>
-            
             <div id="catalogueGrid" class="category-row"></div>
-            
             <p id="emptyState" class="empty-state" style="display: none;">
                 No games match your search criteria. Try adjusting your filters.
             </p>
@@ -143,14 +138,14 @@
                     
                     <div class="modal-footer">
                         <span id="modalPrice" class="game-price"></span>
-                        <button class="cart-btn">🛒 Add to cart</button>
+                        <!-- Updated to Buy Now -->
+                        <button class="cart-btn">🛒 Buy Now</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Link to JavaScript -->
     <script src="js/index_js.js"></script>
 </body>
 </html>

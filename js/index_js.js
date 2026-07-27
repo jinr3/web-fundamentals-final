@@ -19,7 +19,6 @@ if (themeToggle) {
 
 
 // --- 2. Game Data ---
-// Array of games for the top slider
 const featuredGames = [
     {
         title: "Dragon Age™: Origins - Ultimate",
@@ -53,7 +52,6 @@ const featuredGames = [
     }
 ];
 
-// Master game list for the search catalogue
 const gameList = [
     { title: "Neon Phantom", genre: "FPS", platform: "Windows", price: 23.99, description: "A fast-paced cyberpunk shooter set in neon-soaked arenas.", rating: "4.8", posReviews: "12,450", negReviews: "340" },
     { title: "Omega Strike", genre: "FPS", platform: "Windows", price: 20.00, description: "Intense team-based tactical combat in futuristic space stations.", rating: "4.5", posReviews: "8,200", negReviews: "950" },
@@ -116,7 +114,7 @@ function renderFeatured() {
                         <span class="new-price">${game.newPrice}</span>
                     </div>
                     <button class="icon-btn">♡</button>
-                    <button class="cart-btn">🛒 Add to cart</button>
+                    <button class="cart-btn">🛒 Buy Now</button>
                 </div>
             </div>
 
@@ -185,7 +183,8 @@ function updateCatalogue() {
                         <h3 class="game-title">${game.title}</h3>
                         <div class="game-bottom-row">
                             <span class="game-price">${displayPrice}</span>
-                            <button class="card-btn" onclick="openModal('${game.title}')">View</button>
+                            <!-- Updated to the new modern view button class -->
+                            <button class="view-btn" onclick="openModal('${game.title}')">View</button>
                         </div>
                     </div>
                 </div>
