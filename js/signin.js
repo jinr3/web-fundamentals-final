@@ -13,10 +13,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const passwordInput = document.getElementById('password');
   const confirmPasswordInput = document.getElementById('confirmPassword');
   const passwordError = document.getElementById('passwordError');
+  const usernameInput = document.getElementById('username');
+  let usernameError = document.getElementById('usernameError');
   const backButton = document.getElementById('backButton');
   const profilePictureInput = document.getElementById('profilePicture');
   const imagePreview = document.getElementById('imagePreview');
   let currentStep = 1;
+
+  if (!usernameError && usernameInput) {
+    usernameError = document.createElement('span');
+    usernameError.id = 'usernameError';
+    usernameError.className = 'error-message';
+    usernameError.textContent = 'Username is required';
+    usernameInput.insertAdjacentElement('afterend', usernameError);
+  }
 
   // Real-time error clearing when user edits their inputs
   if (confirmPasswordInput) {
@@ -113,9 +123,25 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Final step submission event listener
-authForm.addEventListener('submit', (e) => {
+  authForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    window.location.href = 'index.html';
+    const username = usernameInput?.value || '';
+    const email = emailInput?.value || '';
+    const avatarImg = imagePreview?.querySelector('img');
+
+    if (username.trim() !== '') {
+      usernameError?.classList.remove('visible');
+
+      localStorage.setItem('gamerUsername', username);
+      localStorage.setItem('gamerEmail', email);
+      localStorage.setItem('gamerPassword', passwordInput?.value || '');
+      localStorage.setItem('gamerAvatar', avatarImg?.src || '');
+
+      window.location.href = '../index.html';
+    } else {
+      usernameError?.classList.add('visible');
+      usernameInput?.focus();
+    }
   });
 
   backButton?.addEventListener('click', function (e) {
