@@ -26,23 +26,14 @@ body{
     flex-direction: column;
     background-image: var(--bg-img);
     background-color: var(--bg-base);
-
-    /* 2. Scale the image to cover the entire viewport without distortion */
     background-size: cover;
-    
-    /* 3. Center the image so the most important part stays visible */
     background-position: center;
-    
-    /* 4. Prevent the image from tiling/repeating if the screen is too large */
     background-repeat: no-repeat;
-    
-    /* 5. (Optional but recommended) Lock the background in place while scrolling */
     background-attachment: fixed;
-    
-    /* 6. Ensure the body takes up at least 100% of the Viewport Height */
     min-height: 100vh;
     margin: 0;
-   
+    padding: 1rem;
+    box-sizing: border-box;
 }
 
 b{
@@ -79,7 +70,8 @@ a{
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
+    min-height: calc(100vh - 2rem);
+    width: 100%;
 }
 
 .container{
@@ -89,12 +81,29 @@ a{
     justify-content: center;
     padding: 20px;
     min-height: 420px;
-    width: min(90vw, 370px);
+    width: min(90vw, 420px);
     max-width: 100%;
     box-sizing: border-box;
     border-radius: 10px;
     background-color: var(--bg-panel);
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 0.75rem;
+    }
+
+    .center_display {
+        min-height: auto;
+        padding-top: 2.5rem;
+    }
+
+    .container {
+        width: 100%;
+        min-height: auto;
+        padding: 1rem;
+    }
 }
 
 .spacing{

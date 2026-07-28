@@ -32,7 +32,14 @@ body.light-mode .back {
   overflow: hidden;
   width: 100%;
   max-width: 400px;
-  min-height: 380px; /* Increased height to accommodate the extra password input smoothly */
+  min-height: 380px;
+}
+
+@media (max-width: 600px) {
+  .auth-container {
+    max-width: 100%;
+    min-height: 360px;
+  }
 }
 
 .inline-block{
@@ -194,6 +201,22 @@ body.light-mode .back {
   transform: translateX(24px);
   transition: transform 0.35s ease, opacity 0.35s ease, visibility 0.35s ease;
   pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .progress-container {
+    margin-bottom: 16px;
+  }
+
+  .step-dot {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+
+  .label-spacing {
+    margin-top: 10px;
+  }
 }
 
 /* Step 1 Default / Active State */
