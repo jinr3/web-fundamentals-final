@@ -2,13 +2,21 @@
 document.addEventListener("DOMContentLoaded", function () {
     const themeToggle = document.getElementById("themeToggle");
 
+    function applyTheme(isLightMode) {
+        document.body.classList.toggle("light-mode", isLightMode);
+        if (themeToggle) {
+            themeToggle.checked = isLightMode;
+        }
+        localStorage.setItem("themePreference", isLightMode ? "light" : "dark");
+    }
+
+    const savedTheme = localStorage.getItem("themePreference");
+    const prefersLightMode = savedTheme ? savedTheme === "light" : window.matchMedia("(prefers-color-scheme: light)").matches;
+    applyTheme(prefersLightMode);
+
     if (themeToggle) {
         themeToggle.addEventListener("change", function () {
-            if (themeToggle.checked) {
-                document.body.classList.add("light-mode");
-            } else {
-                document.body.classList.remove("light-mode");
-            }
+            applyTheme(themeToggle.checked);
         });
     }
 

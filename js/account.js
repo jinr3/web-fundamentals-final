@@ -8,15 +8,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const profileEmail = document.getElementById('profileEmail');
   const signOutButton = document.getElementById('signOutButton');
 
+  function applyTheme(isLightMode) {
+    document.body.classList.toggle('light-mode', isLightMode);
+    if (themeToggle) {
+      themeToggle.checked = isLightMode;
+    }
+    localStorage.setItem('themePreference', isLightMode ? 'light' : 'dark');
+  }
+
+  const savedTheme = localStorage.getItem('themePreference');
+  const prefersLightMode = savedTheme ? savedTheme === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches;
+  applyTheme(prefersLightMode);
+
   if (menuBtn) menuBtn.addEventListener('click', () => sideMenu?.classList.add('open'));
   if (closeBtn) closeBtn.addEventListener('click', () => sideMenu?.classList.remove('open'));
   if (themeToggle) {
     themeToggle.addEventListener('change', () => {
-      if (themeToggle.checked) {
-        document.body.classList.add('light-mode');
-      } else {
-        document.body.classList.remove('light-mode');
-      }
+      applyTheme(themeToggle.checked);
     });
   }
 
