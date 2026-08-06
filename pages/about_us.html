@@ -18,36 +18,37 @@
         <link rel="stylesheet" href="../css/about_us.css">
     </head>
     <body class="dark-theme">
-        <nav class="navbar">
-            <button id="menuBtn" class="nav__toggle" aria-label="Open menu">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
-            </button>
-            <div class="nav__brand">NOVADROP</div>
-        </nav>
+       <!-- NAVBAR -->
+    <nav class="navbar">
+        <button id="menuBtn" class="nav__toggle">☰</button>
+        <a href="./index.html" class="brand-logo">NOVADROP</a>
+        <div style="width: 24px;"></div> <!-- Spacer for flex alignment -->
+    </nav>
 
-        <aside id="sideMenu" class="sidebar">
-            <div class="sidebar__header">
-                <button id="closeBtn" class="nav__toggle" aria-label="Close menu">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                </button>
-                <div class="nav__brand">NOVADROP</div>
+    <!-- SIDEBAR MENU -->
+    <aside id="sideMenu" class="sidebar">
+        <div class="sidebar__header">
+            <button id="closeBtn" class="nav__toggle">✕</button>
+            <div class="brand-logo">NOVADROP</div>
+        </div>
+        <nav class="sidebar__nav">
+            <a href="../index.html">Home</a>
+            <a href="about_us.html" class="active">About Us</a>
+            <a href="../pages/account.html">Account</a>
+        </nav>
+        
+<!-- THEME TOGGLE  -->
+        <div class="sidebar__footer">
+            <div class="theme-switch-wrapper">
+                <label class="theme-switch">
+                    <input type="checkbox" id="themeToggle" aria-label="Toggle Theme">
+                    <span class="slider"></span>
+                </label>
             </div>
-            <nav class="sidebar__nav">
-                <a href="../index.html">Store</a>
-                <a href="about_us.html">About Us</a>
-                <a href="account.html" class="active">Account</a>
-            </nav>
-            <div class="sidebar__footer">
-                <div class="theme-switch-wrapper">
-                    <span>Theme</span>
-                    <label class="theme-switch">
-                        <input type="checkbox" id="themeToggle">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-                <small>&copy; 2026 NovaDrop</small>
-            </div>
-        </aside>
+            <small>&copy; 2026 NovaDrop</small>
+        </div>
+    </aside>
+
         <header>
             <img src="../images/group_pic.jpg" alt="Group_Picture" id="group-photo">
         </header>
@@ -97,12 +98,12 @@
                     
                     <div class="contribution-text">
                         <strong>Contribution: 33%</strong>
-                        <ul class="contribution-list">
+                <ul class="contribution-list">
                 <li><strong>Pages Owned:</strong> Product Catalogue logic and Interactive UI components.</li>
                 <li><strong>Features:</strong> Dynamic catalogue filtering/sorting, and Interactive Review Module.</li>
                 <li><strong>Tasks:</strong> Handled storefront arrays, resolved JS crashes, and edited final video demo.</li>
                 <li><strong>Report:</strong></li>
-            </ul>
+                </ul>
                     </div>
                     
                     <a href="junhei_cv.html" class="btn primary-btn portfolio-link">View Portfolio</a>

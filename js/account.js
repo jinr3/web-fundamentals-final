@@ -28,6 +28,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  if (!profileUsername || !profileEmail || !profileAvatar || !signOutButton) {
+    return;
+  }
+
   const savedUsername = localStorage.getItem('gamerUsername') || '';
   const savedEmail = localStorage.getItem('gamerEmail') || '';
   const savedAvatar = localStorage.getItem('gamerAvatar') || '';

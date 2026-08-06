@@ -1,9 +1,11 @@
 :root{
     --bg-img: url('../images/dark_themed_background.png');
+    --account-color: rgba(46, 46, 46, 0.837);;
 }
 
 body.light-mode {
     --bg-img: url('../images/white_themed_background.png');
+    --account-color: rgba(255, 255, 255, 0.977);;
 }
 
 body{

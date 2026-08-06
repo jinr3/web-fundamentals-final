@@ -1,12 +1,25 @@
 :root{
     --link-color: rgb(104, 217, 255);
+    --primary-accent: rgb(104, 217, 255);
+    --card-bg: #151515eb;
 }
 
 body.light-mode {
     --link-color: blue;
+    --card-bg: #d3d3d3;
 }
 
 /* --- About Us Page Layout --- */
+body{
+    background-color: var(--bg-base);
+    background-image: none;
+}
+
+body.light-mode {
+    background-color: var(--bg-base);
+    background-image: none;
+}
+
 header {
     width: 100%;
     overflow: hidden;
@@ -47,7 +60,7 @@ header {
 
 .about-intro h2, .team-section h2,h3 {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: var(--primary-accent);
+    color: var(--text-color);
     margin-bottom: 20px;
     font-size: 2.2rem;
     text-align: center;
@@ -55,7 +68,7 @@ header {
 
 .team-section h4{
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: var(--primary-accent);
+    color: var(--text-color);
     margin-bottom: 1px;
     font-size: 1.5rem;
     text-align: center;
@@ -106,7 +119,7 @@ header {
 
 .team-card.in-view:hover {
     transform: translateY(-8px);
-    box-shadow: 0 10px 25px rgba(0, 215, 160, 0.15);
+    box-shadow: 0 10px 25px rgba(0, 217, 255, 0.1);
 }
 
 .team-photo {
@@ -114,7 +127,7 @@ header {
     height: 130px;
     border-radius: 50%;
     object-fit: cover;
-    border: 3px solid var(--primary-accent);
+    border: 3px solid var(--border-color);
     margin-bottom: 15px;
 }
 
@@ -165,13 +178,12 @@ header {
     margin-bottom: 8px;
     padding-left: 15px;
     position: relative;
-    color: #cccccc;
+    color: var(--text-color);
 }
 
 /* Custom CSS Bullet Point */
 .contribution-list li::before {
     content: "▹"; /* Cool geometric arrow for a gaming vibe */
-    color: var(--primary-accent);
     position: absolute;
     left: 0;
     top: 0;
@@ -183,22 +195,41 @@ header {
     display: inline;
     margin-bottom: 0;
 }
-
 /* Specific styling for the portfolio button */
 .portfolio-link {
     width: 100%;
     text-align: center;
     box-sizing: border-box;
     display: block;
-    color:var(--link-color);
 }
 
-.portfolio-link .light-mode{
-    color:var(--link-color);
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Matches your gaming theme */
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none; /* Removes underlines from <a> tags */
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Smooth hover animations */
+    border: none;
 }
 
-.portfolio-link:hover {
-    color:blueviolet;
+/* The Primary Color Modifier */
+.primary-btn {
+    background-color: rgb(0, 208, 255); /* Neon green for a techy, gaming vibe */
+    color: #121212; /* Dark text for contrast against the neon background */
+    box-shadow: 0 4px 10px rgba(0, 215, 160, 0.2);
+}
+
+/* Hover Effect for Primary Button */
+.primary-btn:hover {
+    background-color: #00e5ff; /* Slightly brighter on hover */
+    transform: translateY(-2px); /* Lifts the button slightly */
+    box-shadow: 0 6px 15px rgba(0, 193, 215, 0.4);
 }
     
 
