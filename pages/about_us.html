@@ -7,9 +7,132 @@
 
         <title>To be determined</title>
 
-        <link rel="stylesheet" href="../css/style.css">
+        <!-- Custom Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    
+         <!-- External Stylesheet -->
+        <link rel="stylesheet" href="../css/account.css">
+        <link rel="stylesheet" href="../css/index_css.css">
+        <link rel="stylesheet" href="../css/about_us.css">
     </head>
-    <body>
+    <body class="dark-theme">
+        <nav class="navbar">
+            <button id="menuBtn" class="nav__toggle" aria-label="Open menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+            <div class="nav__brand">NOVADROP</div>
+        </nav>
+
+        <aside id="sideMenu" class="sidebar">
+            <div class="sidebar__header">
+                <button id="closeBtn" class="nav__toggle" aria-label="Close menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+                <div class="nav__brand">NOVADROP</div>
+            </div>
+            <nav class="sidebar__nav">
+                <a href="../index.html">Store</a>
+                <a href="about_us.html">About Us</a>
+                <a href="account.html" class="active">Account</a>
+            </nav>
+            <div class="sidebar__footer">
+                <div class="theme-switch-wrapper">
+                    <span>Theme</span>
+                    <label class="theme-switch">
+                        <input type="checkbox" id="themeToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <small>&copy; 2026 NovaDrop</small>
+            </div>
+        </aside>
+        <header>
+            <img src="../images/group_pic.jpg" alt="Group_Picture" id="group-photo">
+        </header>
+
+    
+    <main class="about-container">
         
+        <!-- Introduction Section -->
+        <section class="about-intro">
+            <h2>About Nexus Games</h2>
+            <p>Nexus Games is a digital storefront designed by gamers, for gamers. We built this platform from the ground up to provide a seamless, secure, and highly responsive web experience.</p>
+        </section>
+
+        <!-- Team Hub Section -->
+        <section class="team-section">
+            <h2>Meet Our Team</h2>
+            
+            <!-- CSS Grid Container -->
+            <div class="team-grid">
+                
+                <!-- Team Member 1 (You) -->
+                <div class="team-card">
+                    <img src="../images/Picture1.jpg" alt="Profile photo of Lead Developer" class="team-photo">
+                    <h3>Chien Jin Ren</h3>
+                    <p class="team-role">Lead Developer & Project Manager</p>
+                    <hr class="card-divider">
+                    
+                    <div class="contribution-text">
+                        <strong>Contribution: 34%</strong>
+                        <ul class="contribution-list">
+                <li><strong>Pages Owned:</strong> Login, Sign-Up, and About Us.</li>
+                <li><strong>Features:</strong> Multi-step registration, client-side validation, and data persistence via localStorage.</li>
+                <li><strong>Tasks:</strong> Designed team CSS Grid, solved vertical Flexbox alignment, and compiled final report.</li>
+                <li><strong>Report:</strong></li>
+            </ul>
+            </div>
+                    
+                    <a href="jinren_cv.html" class="btn primary-btn portfolio-link">View Portfolio</a>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="team-card">
+                    <img src= "../images/Picture2.png" alt="Profile photo of UI/UX Developer" class="team-photo">
+                    <h3>Choy Jun Hei</h3>
+                    <p class="team-role">Interactive JavaScript Engineer</p>
+                    <hr class="card-divider">
+                    
+                    <div class="contribution-text">
+                        <strong>Contribution: 33%</strong>
+                        <ul class="contribution-list">
+                <li><strong>Pages Owned:</strong> Product Catalogue logic and Interactive UI components.</li>
+                <li><strong>Features:</strong> Dynamic catalogue filtering/sorting, and Interactive Review Module.</li>
+                <li><strong>Tasks:</strong> Handled storefront arrays, resolved JS crashes, and edited final video demo.</li>
+                <li><strong>Report:</strong></li>
+            </ul>
+                    </div>
+                    
+                    <a href="junhei_cv.html" class="btn primary-btn portfolio-link">View Portfolio</a>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="team-card">
+                    <img src="../images/Picture3.png" alt="Profile photo of Backend Simulator" class="team-photo">
+                    <h4>Thuyaganapathy A/L Rajan</h4>
+                    <p class="team-role">UI/UX & Responsive Layout Specialist</p>
+                    <hr class="card-divider">
+                    
+                    <div class="contribution-text">
+                        <strong>Contribution: 33%</strong>
+                        <ul class="contribution-list">
+                <li><strong>Pages Owned:</strong> Global styling architecture and Main Storefront.</li>
+                <li><strong>Features:</strong> Global Light/Dark theme toggle and core responsive layout system.</li>
+                <li><strong>Tasks:</strong> Established CSS variables, wrote media queries, and conducted WCAG accessibility testing.</li>
+                <li><strong>Report:</strong></li>
+            </ul>
+                    </div>
+                    
+                    <a href="thuya_cv.html" class="btn primary-btn portfolio-link">View Portfolio</a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+        <script src="../js/account.js"></script>
+        <script src="../js/about_us.js"></script>
     </body>
 </html>

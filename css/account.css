@@ -1,6 +1,14 @@
+:root{
+    --bg-img: url('../images/dark_themed_background.png');
+}
+
+body.light-mode {
+    --bg-img: url('../images/white_themed_background.png');
+}
+
 body{
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-image: var(--bg-image);
+    background-image: var(--bg-img);
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
