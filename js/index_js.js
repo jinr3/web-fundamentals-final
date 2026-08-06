@@ -3,243 +3,329 @@ const menuBtn = document.getElementById("menuBtn");
 const closeBtn = document.getElementById("closeBtn");
 const sideMenu = document.getElementById("sideMenu");
 const themeToggle = document.getElementById("themeToggle");
+const body = document.body;
 
-function applyTheme(isLightMode) {
-    document.body.classList.toggle("light-mode", isLightMode);
-    if (themeToggle) {
-        themeToggle.checked = isLightMode;
-    }
-    localStorage.setItem("themePreference", isLightMode ? "light" : "dark");
-}
-
-const savedTheme = localStorage.getItem("themePreference");
-const prefersLightMode = savedTheme ? savedTheme === "light" : window.matchMedia("(prefers-color-scheme: light)").matches;
-applyTheme(prefersLightMode);
-
+// Open/Close Sidebar
 if (menuBtn) menuBtn.addEventListener("click", () => sideMenu.classList.add("open"));
 if (closeBtn) closeBtn.addEventListener("click", () => sideMenu.classList.remove("open"));
 
+// LocalStorage Theme logic
+if (localStorage.getItem("theme") === "light") {
+    body.classList.add("light-mode");
+    if (themeToggle) themeToggle.checked = true;
+}
+
 if (themeToggle) {
     themeToggle.addEventListener("change", () => {
-        applyTheme(themeToggle.checked);
+        if (themeToggle.checked) {
+            body.classList.add("light-mode");
+            localStorage.setItem("theme", "light");
+        } else {
+            body.classList.remove("light-mode");
+            localStorage.setItem("theme", "dark");
+        }
     });
 }
 
-
-// --- 2. Game Data ---
-const featuredGames = [
+// --- 2. Master Game Data Array ---
+const gamesData = [
     {
-        title: "Dragon Age™: Origins - Ultimate",
-        badge: "CLASSIC",
-        discount: "-60%",
-        oldPrice: "$19.99",
-        newPrice: "$7.99",
-        rating: "4.5",
-        reviews: "3726 reviews",
-        mainImage: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1000&auto=format&fit=crop"
+        id: "black-myth",
+        title: "Black Myth: Wukong",
+        category: "Action RPG",
+        price: 60.50,
+        image: "black_myth_wukong_cover.jpg",
+        heroImage: "black_myth_wukong_cover.jpg",
+        isNew: true,
+        desc: "An action RPG rooted in Chinese mythology. You shall set out as the Destined One to venture into the challenges and marvels ahead."
     },
     {
-        title: "Neon Phantom: Overdrive",
-        badge: "NEW RELEASE",
-        discount: "-20%",
-        oldPrice: "$59.99",
-        newPrice: "$47.99",
-        rating: "4.8",
-        reviews: "1.2k reviews",
-        mainImage: "https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=1000&auto=format&fit=crop"
+        id: "meccha-chameleon",
+        title: "Meccha Chameleon",
+        category: "Survival",
+        price: 20.60,
+        image: "meccha_chameleon_cover.png",
+        heroImage: "meccha_chameleon_cover.png",
+        isNew: true,
+        desc: "The viral multiplayer hide-and-seek experience! Blend into your environment, complete tasks, and avoid the hunters."
     },
     {
-        title: "Stellar Drifters",
-        badge: "TRENDING",
-        discount: "-40%",
-        oldPrice: "$39.99",
-        newPrice: "$23.99",
-        rating: "4.9",
-        reviews: "8.5k reviews",
-        mainImage: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1000&auto=format&fit=crop"
+        id: "shift-at-midnight",
+        title: "Shift At Midnight",
+        category: "Horror",
+        price: 15.70,
+        image: "shift_at_midnight_cover.jpg",
+        heroImage: "shift_at_midnight_cover.jpg",
+        isNew: true,
+        desc: "A co-op horror game where you and your friends work the night shift at a remote gas station. Survive whatever comes out of the dark woods."
+    },
+    {
+        id: "re4-remake",
+        title: "Resident Evil 4 Remake",
+        category: "Horror",
+        price: 40.80,
+        image: "resident_evil_4_cover.jpg",
+        isNew: false,
+        desc: "Survival is just the beginning. Leon S. Kennedy tracks the president's kidnapped daughter to a secluded European village."
+    },
+    {
+        id: "elden-ring",
+        title: "Elden Ring",
+        category: "Action RPG",
+        price: 60.50,
+        image: "elden_ring_cover.jpg",
+        isNew: false,
+        desc: "Rise, Tarnished, and be guided by grace to brandish the power of the Elden Ring and become an Elden Lord in the Lands Between."
+    },
+    {
+        id: "minecraft",
+        title: "Minecraft",
+        category: "Sandbox",
+        price: 30.50,
+        image: "minecraft_cover.avif",
+        isNew: false,
+        desc: "Explore infinite worlds and build everything from the simplest of homes to the grandest of castles."
+    },
+    {
+        id: "subliminal",
+        title: "Subliminal",
+        category: "Horror",
+        price: 20.50,
+        image: "subliminal_cover.jpg",
+        isNew: false,
+        desc: "A psychological horror puzzle game on PC that is deeply inspired by liminal spaces and the popular urban legend of The Backrooms"
+    },
+    {
+        id: "palworld",
+        title: "Palworld",
+        category: "Survival",
+        price: 40.30,
+        image: "palworld_cover.webp",
+        isNew: false,
+        desc: "Fight, farm, build and work alongside mysterious creatures called 'Pals' in this survival and crafting game!"
     }
 ];
 
-const gameList = [
-    { title: "Neon Phantom", genre: "FPS", platform: "Windows", price: 23.99, description: "A fast-paced cyberpunk shooter set in neon-soaked arenas.", rating: "4.8", posReviews: "12,450", negReviews: "340" },
-    { title: "Omega Strike", genre: "FPS", platform: "Windows", price: 20.00, description: "Intense team-based tactical combat in futuristic space stations.", rating: "4.5", posReviews: "8,200", negReviews: "950" },
-    { title: "Apex Protocol", genre: "FPS", platform: "Mac", price: 13.50, description: "Hunt or be hunted in this high-stakes extraction shooter.", rating: "4.0", posReviews: "3,100", negReviews: "1,200" },
-    { title: "Against the Storm", genre: "RPG", platform: "Windows", price: 8.99, description: "Fantasy, Strategy, Management, City builder.", rating: "4.6", posReviews: "9,050", negReviews: "420" },
-    { title: "Skyrim Anniversary", genre: "RPG", platform: "Windows", price: 16.49, description: "Open World, RPG, Dragons, Magic.", rating: "4.9", posReviews: "350k+", negReviews: "12k" },
-    { title: "Hollow Echoes", genre: "RPG", platform: "Mac", price: 13.99, description: "Uncover the mysteries of a hauntingly beautiful cavern system.", rating: "4.4", posReviews: "4,600", negReviews: "530" },
-    { title: "Colony Builder", genre: "Simulation", platform: "Windows", price: 16.99, description: "Manage resources and survive on a harsh alien planet.", rating: "4.2", posReviews: "5,100", negReviews: "890" },
-    { title: "Aero Flight", genre: "Simulation", platform: "Windows", price: 53.99, description: "The most realistic civilian flight simulator ever created.", rating: "4.7", posReviews: "18,200", negReviews: "1,100" }
-];
+// --- 3. Single Page Application (SPA) Logic ---
+const gamesGrid = document.getElementById('gamesGrid');
+const gameInfoWrapper = document.getElementById('gameInfoWrapper');
 
-
-// --- 3. Hero Carousel Logic ---
-let currentFeature = 0;
-
-window.nextFeature = function() {
-    currentFeature = (currentFeature + 1) % featuredGames.length;
-    renderFeatured();
-};
-
-window.prevFeature = function() {
-    currentFeature = (currentFeature - 1 + featuredGames.length) % featuredGames.length;
-    renderFeatured();
-};
-
-window.goToFeature = function(index) {
-    currentFeature = index;
-    renderFeatured();
-};
-
-function renderFeatured() {
-    const container = document.getElementById("featuredContainer");
-    if (!container) return;
+// Logic for index.html (Home Page)
+if (gamesGrid) {
+    const featuredContainer = document.getElementById('featuredContainer');
+    const searchBar = document.getElementById('searchBar');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const sortFilter = document.getElementById('sortFilter');
     
-    const game = featuredGames[currentFeature];
-    
-    let dotsHTML = '';
-    for (let i = 0; i < featuredGames.length; i++) {
-        dotsHTML += `<span class="dot ${i === currentFeature ? 'active' : ''}" onclick="goToFeature(${i})"></span>`;
-    }
+    // Hero Carousel Logic
+    let currentFeature = 0;
+    const newReleases = gamesData.filter(game => game.isNew);
 
-    container.innerHTML = `
-        <div class="hero-banner" style="background-image: url('${game.mainImage}');">
-            <div class="hero-gradient"></div>
-            <div class="hero-badge">${game.badge}</div>
-            
-            <button class="nav-arrow left-arrow" onclick="prevFeature()">‹</button>
+    window.nextFeature = function() {
+        currentFeature = (currentFeature + 1) % newReleases.length;
+        renderFeatured();
+    };
 
-            <div class="hero-content">
-                <h2 class="hero-title">${game.title}</h2>
-                <div class="hero-meta">
-                    <span class="hero-rating" style="color: var(--accent);">★ ${game.rating}</span>
-                    <span class="hero-reviews">${game.reviews}</span>
-                </div>
-                
-                <div class="pricing-block">
-                    <span class="discount-tag">${game.discount}</span>
-                    <div class="price-stack">
-                        <span class="old-price">${game.oldPrice}</span>
-                        <span class="new-price">${game.newPrice}</span>
-                    </div>
-                    <button class="icon-btn">♡</button>
-                    <button class="cart-btn">🛒 Buy Now</button>
-                </div>
-            </div>
+    window.prevFeature = function() {
+        currentFeature = (currentFeature - 1 + newReleases.length) % newReleases.length;
+        renderFeatured();
+    };
 
-            <button class="nav-arrow right-arrow" onclick="nextFeature()">›</button>
+    window.goToFeature = function(index) {
+        currentFeature = index;
+        renderFeatured();
+    };
 
-            <div class="hero-pagination">
-                ${dotsHTML}
-            </div>
-        </div>
-    `;
-}
-
-
-// --- 4. Catalogue Search, Filter & Sort Logic ---
-const searchInput = document.getElementById("searchInput");
-const genreFilter = document.getElementById("genreFilter");
-const platformFilter = document.getElementById("platformFilter");
-const sortSelect = document.getElementById("sortSelect");
-const catalogueGrid = document.getElementById("catalogueGrid");
-const emptyState = document.getElementById("emptyState");
-const resultsCount = document.getElementById("resultsCount");
-
-function updateCatalogue() {
-    if (!catalogueGrid) return;
-
-    const query = searchInput ? searchInput.value.toLowerCase() : "";
-    const genre = genreFilter ? genreFilter.value : "all";
-    const platform = platformFilter ? platformFilter.value : "all";
-    const sortBy = sortSelect ? sortSelect.value : "default";
-
-    // Filter games
-    let filteredGames = gameList.filter(game => {
-        const matchesTitle = game.title.toLowerCase().includes(query);
-        const matchesGenre = genre === "all" || game.genre === genre;
-        const matchesPlatform = platform === "all" || game.platform === platform;
-        return matchesTitle && matchesGenre && matchesPlatform;
-    });
-
-    // Sort games
-    if (sortBy === "price-asc") filteredGames.sort((a, b) => a.price - b.price);
-    if (sortBy === "price-desc") filteredGames.sort((a, b) => b.price - a.price);
-    if (sortBy === "title-asc") filteredGames.sort((a, b) => a.title.localeCompare(b.title));
-    if (sortBy === "title-desc") filteredGames.sort((a, b) => b.title.localeCompare(a.title));
-
-    // Render results
-    catalogueGrid.innerHTML = "";
-    
-    if (filteredGames.length === 0) {
-        catalogueGrid.style.display = "none";
-        if (emptyState) emptyState.style.display = "block";
-        if (resultsCount) resultsCount.innerText = "0 results found.";
-    } else {
-        catalogueGrid.style.display = "grid";
-        if (emptyState) emptyState.style.display = "none";
-        if (resultsCount) resultsCount.innerText = `Showing ${filteredGames.length} result${filteredGames.length > 1 ? 's' : ''}.`;
+    function renderFeatured() {
+        if (!featuredContainer) return;
+        const game = newReleases[currentFeature];
         
-        filteredGames.forEach(game => {
-            const displayPrice = game.price === 0 ? "Free" : "$" + game.price.toFixed(2);
-            catalogueGrid.innerHTML += `
+        let dotsHTML = '';
+        for (let i = 0; i < newReleases.length; i++) {
+            dotsHTML += `<span class="dot ${i === currentFeature ? 'active' : ''}" onclick="goToFeature(${i})"></span>`;
+        }
+
+        featuredContainer.innerHTML = `
+            <div class="hero-banner" style="background-image: url('images/${game.heroImage}');">
+                <div class="hero-gradient"></div>
+                <div class="hero-badge">NEW RELEASE</div>
+                
+                <button class="nav-arrow left-arrow" onclick="prevFeature()">‹</button>
+
+                <div class="hero-content">
+                    <h2 class="hero-title">${game.title}</h2>
+                    <a href="pages/games.html?id=${game.id}" class="btn" style="width: fit-content;">View Game</a>
+                </div>
+
+                <button class="nav-arrow right-arrow" onclick="nextFeature()">›</button>
+
+                <div class="hero-pagination">
+                    ${dotsHTML}
+                </div>
+            </div>
+        `;
+    }
+
+    // Render Catalogue
+    function renderCatalogue(games) {
+        gamesGrid.innerHTML = '';
+        if (games.length === 0) {
+            gamesGrid.innerHTML = '<p>No games match your criteria.</p>';
+            return;
+        }
+
+        games.forEach(game => {
+            const priceText = game.price === 0 ? "Free" : `$${game.price.toFixed(2)}`;
+            gamesGrid.innerHTML += `
                 <div class="game-card">
-                    <div class="card-image-wrapper">
-                        <img src="https://placehold.co/400x250/1E293B/0EA5E9?text=${game.title.replace(/ /g, '+')}" alt="${game.title}" class="game-image">
-                        <span class="genre-badge">${game.genre}</span>
-                    </div>
-                    <div class="game-info">
-                        <h3 class="game-title">${game.title}</h3>
-                        <div class="game-bottom-row">
-                            <span class="game-price">${displayPrice}</span>
-                            <!-- Updated to the new modern view button class -->
-                            <button class="view-btn" onclick="openModal('${game.title}')">View</button>
+                    <img src="images/${game.image}" alt="${game.title}" class="game-img">
+                    <div class="game-details">
+                        <span class="game-category">${game.category}</span>
+                        <h3 style="margin-bottom: 1rem;">${game.title}</h3>
+                        <div class="game-footer">
+                            <span class="price">${priceText}</span>
+                            <a href="pages/games.html?id=${game.id}" class="btn">View</a>
                         </div>
                     </div>
                 </div>
             `;
         });
     }
+
+    // Filters
+    function handleFilters() {
+        let filtered = gamesData.filter(game => {
+            const matchSearch = game.title.toLowerCase().includes(searchBar.value.toLowerCase());
+            const matchCategory = categoryFilter.value === 'all' || game.category === categoryFilter.value;
+            return matchSearch && matchCategory;
+        });
+
+        const sortValue = sortFilter.value;
+        if (sortValue === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+        if (sortValue === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+        if (sortValue === 'name-asc') filtered.sort((a, b) => a.title.localeCompare(b.title));
+
+        renderCatalogue(filtered);
+    }
+
+    searchBar.addEventListener('input', handleFilters);
+    categoryFilter.addEventListener('change', handleFilters);
+    sortFilter.addEventListener('change', handleFilters);
+
+    // Initial Renders
+    renderFeatured();
+    renderCatalogue(gamesData);
 }
 
-if (searchInput) searchInput.addEventListener("input", updateCatalogue);
-if (genreFilter) genreFilter.addEventListener("change", updateCatalogue);
-if (platformFilter) platformFilter.addEventListener("change", updateCatalogue);
-if (sortSelect) sortSelect.addEventListener("change", updateCatalogue);
+// Logic for pages/games.html (Game Details & Reviews)
+if (gameInfoWrapper) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const gameId = urlParams.get('id');
+    const currentGame = gamesData.find(g => g.id === gameId);
 
+    if (currentGame) {
+        const priceText = currentGame.price === 0 ? "Free" : `$${currentGame.price.toFixed(2)}`;
+        
+        gameInfoWrapper.innerHTML = `
+            <div class="details-container">
+                <div>
+                    <img src="../images/${currentGame.image}" alt="${currentGame.title}" class="details-img">
+                </div>
+                <div class="details-info">
+                    <span style="color: var(--accent); font-weight: bold; text-transform: uppercase;">${currentGame.category}</span>
+                    <h1>${currentGame.title}</h1>
+                    <p class="price" style="font-size: 2rem; margin-bottom: 1rem;">${priceText}</p>
+                    <p class="details-desc">${currentGame.desc}</p>
+                    <button class="btn" onclick="alert('Thank you! ${currentGame.title} has been added to your library.')" style="width: 100%; text-align: center; padding: 1rem;">Buy Now</button>
+                </div>
+            </div>
+        `;
 
-// --- 5. Modal Pop-Up Logic ---
-window.openModal = function(gameTitle) {
-    const game = gameList.find(g => g.title === gameTitle);
-    if(!game) return;
+        // Interactive Review Module
+        const reviewForm = document.getElementById('reviewForm');
+        const reviewText = document.getElementById('reviewText');
+        const charCount = document.getElementById('charCount');
+        const errorMsg = document.getElementById('errorMsg');
+        const reviewsList = document.getElementById('reviewsList');
+        const MAX_CHARS = 200;
+        const storageKey = `reviews_${gameId}`;
 
-    document.getElementById("modalTitle").innerText = game.title;
-    document.getElementById("modalGenre").innerText = game.genre;
-    document.getElementById("modalDesc").innerText = game.description;
-    document.getElementById("modalRating").innerText = `★ ${game.rating}`;
-    document.getElementById("modalPos").innerText = game.posReviews;
-    document.getElementById("modalNeg").innerText = game.negReviews;
-    document.getElementById("modalPrice").innerText = game.price === 0 ? "Free" : "$" + game.price.toFixed(2);
-    document.getElementById("modalImage").src = `https://placehold.co/600x400/1E293B/0EA5E9?text=${game.title.replace(/ /g, '+')}`;
+        reviewText.addEventListener('input', function() {
+            if (reviewText.value.length > MAX_CHARS) {
+                reviewText.value = reviewText.value.substring(0, MAX_CHARS);
+            }
+            const updatedLen = reviewText.value.length;
+            charCount.textContent = `${updatedLen}/${MAX_CHARS} characters`;
+            
+            if (updatedLen >= MAX_CHARS) {
+                charCount.classList.add('limit-reached');
+            } else {
+                charCount.classList.remove('limit-reached');
+            }
+        });
 
-    document.getElementById("gameModal").classList.add("active");
-};
+        reviewText.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                reviewForm.dispatchEvent(new Event('submit'));
+            }
+        });
 
-window.closeModal = function() {
-    const modal = document.getElementById("gameModal");
-    if (modal) modal.classList.remove("active");
-};
+        reviewForm.addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            
+            const selectedStar = document.querySelector('input[name="rating"]:checked');
+            const textContent = reviewText.value.trim();
 
-const closeModalBtn = document.getElementById("closeModalBtn");
-if (closeModalBtn) closeModalBtn.addEventListener("click", closeModal);
+            if (!selectedStar || textContent === '') {
+                errorMsg.style.display = 'block';
+                return;
+            }
+            errorMsg.style.display = 'none';
 
-window.addEventListener("click", function(event) {
-    const modal = document.getElementById("gameModal");
-    if (event.target === modal) {
-        closeModal();
+            const newReview = {
+                rating: selectedStar.value,
+                text: textContent,
+                date: new Date().toLocaleDateString()
+            };
+
+            let savedReviews = JSON.parse(localStorage.getItem(storageKey)) || [];
+            savedReviews.push(newReview);
+            localStorage.setItem(storageKey, JSON.stringify(savedReviews));
+
+            renderReviews();
+            reviewForm.reset();
+            charCount.textContent = `0/${MAX_CHARS} characters`;
+            charCount.classList.remove('limit-reached');
+        });
+
+        function renderReviews() {
+            reviewsList.innerHTML = '';
+            let savedReviews = JSON.parse(localStorage.getItem(storageKey)) || [];
+            
+            if (savedReviews.length === 0) {
+                savedReviews = [{ rating: 5, text: "Absolutely incredible experience.", date: "10/05/2026"}];
+            }
+
+            for (let i = savedReviews.length - 1; i >= 0; i--) {
+                const review = savedReviews[i];
+                let starsHTML = '';
+                for(let s = 0; s < 5; s++) {
+                    starsHTML += (s < review.rating) ? '★' : '☆';
+                }
+
+                const reviewEl = document.createElement('div');
+                reviewEl.className = 'review-card';
+                reviewEl.innerHTML = `
+                    <div class="review-card-stars">${starsHTML} <span style="font-size: 0.8rem; color: var(--text-muted); float: right;">${review.date}</span></div>
+                    <p>${review.text}</p>
+                `;
+                reviewsList.appendChild(reviewEl);
+            }
+        }
+        renderReviews();
+
+    } else {
+        gameInfoWrapper.innerHTML = '<h2>Game not found. Please return to the home page.</h2>';
     }
-});
-
-
-// --- 6. Initialize Page ---
-renderFeatured();
-updateCatalogue();
+}
