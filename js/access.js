@@ -4,13 +4,48 @@ document.addEventListener("DOMContentLoaded", function () {
   const loginPassword = document.getElementById("loginPassword");
   const loginError = document.getElementById("loginError");
 
+  function getStoredAccounts() {
+    try {
+      const rawAccounts = localStorage.getItem("gamerAccounts");
+      if (!rawAccounts) return [];
+      const parsed = JSON.parse(rawAccounts);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function findStoredAccount(emailValue) {
+    const normalizedEmail = (emailValue || "").trim().toLowerCase();
+    if (!normalizedEmail) return null;
+
+    const accounts = getStoredAccounts();
+    const matchedAccount = accounts.find(function (account) {
+      return (account.email || "").trim().toLowerCase() === normalizedEmail;
+    });
+
+    if (matchedAccount) return matchedAccount;
+
+    const legacyEmail = (localStorage.getItem("gamerEmail") || "")
+      .trim()
+      .toLowerCase();
+    const legacyPassword = localStorage.getItem("gamerPassword") || "";
+
+    if (legacyEmail && legacyEmail === normalizedEmail) {
+      return {
+        email: legacyEmail,
+        password: legacyPassword,
+      };
+    }
+
+    return null;
+  }
+
   if (loginForm) {
     loginForm.addEventListener("submit", function (event) {
       event.preventDefault();
       const emailValue = loginEmail?.value.trim() || "";
       const passwordValue = loginPassword?.value || "";
-      const savedEmail = (localStorage.getItem("gamerEmail") || "").trim();
-      const savedPassword = localStorage.getItem("gamerPassword") || "";
 
       if (!emailValue || !passwordValue) {
         if (loginError) {
@@ -20,10 +55,9 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      if (
-        !savedEmail ||
-        emailValue.toLowerCase() !== savedEmail.toLowerCase()
-      ) {
+      const storedAccount = findStoredAccount(emailValue);
+
+      if (!storedAccount) {
         if (loginError) {
           loginError.textContent =
             "Email not registered. Please sign up first.";
@@ -32,7 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      if (passwordValue !== savedPassword) {
+      if (passwordValue !== (storedAccount.password || "")) {
         if (loginError) {
           loginError.textContent = "Password incorrect. Please try again.";
           loginError.style.display = "block";
@@ -40,7 +74,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      window.location.href = "account.html";
+      window.location.replace("../index.html");
     });
   }
 });
