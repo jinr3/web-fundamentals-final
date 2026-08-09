@@ -6,7 +6,6 @@
 
     <title>Team & About | GameDrop</title>
 
-    <!-- Custom Web Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,17 +13,17 @@
       rel="stylesheet"
     />
 
-    <!-- External Stylesheet -->
     <link rel="stylesheet" href="../css/account.css" />
     <link rel="stylesheet" href="../css/index_css.css" />
     <link rel="stylesheet" href="../css/about_us.css" />
   </head>
+
   <body class="dark-theme">
-    <!-- Nav Bar -->
+    <!-- Nav Bar and Sidebar-->
     <nav class="navbar">
       <button id="menuBtn" class="nav__toggle">☰</button>
       <a href="../index.html" class="brand-logo">GAMEDROP</a>
-      <div style="width: 24px"></div>
+      <div class="nav-spacer"></div>
       <!-- Spacer for flex alignment -->
     </nav>
 
@@ -52,10 +51,12 @@
       </div>
     </aside>
 
+    <!-- Group Photo Header -->
     <header>
       <img src="../images/group_pic.jpg" alt="Group_Picture" id="group-photo" />
     </header>
 
+    <!-- Main Content -->
     <main class="about-container">
       <!-- Introduction Section -->
       <section class="about-intro">
@@ -67,13 +68,12 @@
         </p>
       </section>
 
-      <!-- Team Hub Section -->
+      <!-- Team Section -->
       <section class="team-section">
         <h2>Meet Our Team</h2>
 
-        <!-- CSS Grid Container -->
         <div class="team-grid">
-          <!-- Team Member 1 (You) -->
+          <!-- My Card -->
           <div class="team-card">
             <img
               src="../images/Picture1.jpg"
@@ -109,7 +109,7 @@
             >
           </div>
 
-          <!-- Team Member 2 -->
+          <!-- Jun Hei's Card -->
           <div class="team-card">
             <img
               src="../images/Picture2.png"
@@ -144,7 +144,7 @@
             >
           </div>
 
-          <!-- Team Member 3 -->
+          <!-- Thuya's Card -->
           <div class="team-card">
             <img
               src="../images/Picture3.png"
@@ -182,7 +182,7 @@
       </section>
     </main>
 
-    <script src="../js/account.js"></script>
+    <script src="../js/theme.js"></script>
     <script src="../js/about_us.js"></script>
   </body>
 </html>

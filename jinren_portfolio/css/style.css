@@ -510,6 +510,26 @@ img {
   gap: var(--sp-4);
 }
 
+.dim-bar--75 {
+  --pct: 75%;
+}
+
+.dim-bar--55 {
+  --pct: 55%;
+}
+
+.dim-bar--80 {
+  --pct: 80%;
+}
+
+.dim-bar--45 {
+  --pct: 45%;
+}
+
+.dim-bar--40 {
+  --pct: 40%;
+}
+
 .dim-bar__label {
   display: flex;
   justify-content: space-between;
