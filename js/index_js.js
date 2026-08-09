@@ -299,7 +299,7 @@ if (gameInfoWrapper) {
             charCount.classList.remove('limit-reached');
         });
 
-        function renderReviews() {
+function renderReviews() {
             reviewsList.innerHTML = '';
             let savedReviews = JSON.parse(localStorage.getItem(storageKey)) || [];
             
@@ -317,11 +317,29 @@ if (gameInfoWrapper) {
                 const reviewEl = document.createElement('div');
                 reviewEl.className = 'review-card';
                 reviewEl.innerHTML = `
-                    <div class="review-card-stars">${starsHTML} <span style="font-size: 0.8rem; color: var(--text-muted); float: right;">${review.date}</span></div>
+                    <div class="review-card-stars">
+                        ${starsHTML} 
+                        <span style="font-size: 0.8rem; color: var(--text-muted); float: right;">
+                            ${review.date}
+                            <button class="delete-btn" data-index="${i}" style="margin-left: 15px; background: none; border: none; color: var(--error-color); cursor: pointer; text-decoration: underline; font-family: inherit;">Delete</button>
+                        </span>
+                    </div>
                     <p>${review.text}</p>
                 `;
                 reviewsList.appendChild(reviewEl);
             }
+
+            // Add click events to all the new delete buttons
+            const deleteBtns = document.querySelectorAll('.delete-btn');
+            deleteBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const indexToRemove = this.getAttribute('data-index');
+                    let currentReviews = JSON.parse(localStorage.getItem(storageKey)) || [];
+                    currentReviews.splice(indexToRemove, 1); // Remove the selected review
+                    localStorage.setItem(storageKey, JSON.stringify(currentReviews)); // Save the updated array
+                    renderReviews(); // Instantly refresh the reviews list
+                });
+            });
         }
         renderReviews();
 
