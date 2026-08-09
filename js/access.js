@@ -1,63 +1,80 @@
-// --- 2. Theme Toggle Logic (Dark/Light Mode) --- //
 document.addEventListener("DOMContentLoaded", function () {
-    const themeToggle = document.getElementById("themeToggle");
+  const loginForm = document.getElementById("loginForm");
+  const loginEmail = document.getElementById("loginEmail");
+  const loginPassword = document.getElementById("loginPassword");
+  const loginError = document.getElementById("loginError");
 
-    function applyTheme(isLightMode) {
-        document.body.classList.toggle("light-mode", isLightMode);
-        if (themeToggle) {
-            themeToggle.checked = isLightMode;
+  function getStoredAccounts() {
+    try {
+      const rawAccounts = localStorage.getItem("gamerAccounts");
+      if (!rawAccounts) return [];
+      const parsed = JSON.parse(rawAccounts);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function findStoredAccount(emailValue) {
+    const normalizedEmail = (emailValue || "").trim().toLowerCase();
+    if (!normalizedEmail) return null;
+
+    const accounts = getStoredAccounts();
+    const matchedAccount = accounts.find(function (account) {
+      return (account.email || "").trim().toLowerCase() === normalizedEmail;
+    });
+
+    if (matchedAccount) return matchedAccount;
+
+    const legacyEmail = (localStorage.getItem("gamerEmail") || "")
+      .trim()
+      .toLowerCase();
+    const legacyPassword = localStorage.getItem("gamerPassword") || "";
+
+    if (legacyEmail && legacyEmail === normalizedEmail) {
+      return {
+        email: legacyEmail,
+        password: legacyPassword,
+      };
+    }
+
+    return null;
+  }
+
+  if (loginForm) {
+    loginForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const emailValue = loginEmail?.value.trim() || "";
+      const passwordValue = loginPassword?.value || "";
+
+      if (!emailValue || !passwordValue) {
+        if (loginError) {
+          loginError.textContent = "Please enter both email and password.";
+          loginError.style.display = "block";
         }
-        localStorage.setItem("themePreference", isLightMode ? "light" : "dark");
-    }
+        return;
+      }
 
-    const savedTheme = localStorage.getItem("themePreference");
-    const prefersLightMode = savedTheme ? savedTheme === "light" : window.matchMedia("(prefers-color-scheme: light)").matches;
-    applyTheme(prefersLightMode);
+      const storedAccount = findStoredAccount(emailValue);
 
-    if (themeToggle) {
-        themeToggle.addEventListener("change", function () {
-            applyTheme(themeToggle.checked);
-        });
-    }
+      if (!storedAccount) {
+        if (loginError) {
+          loginError.textContent =
+            "Email not registered. Please sign up first.";
+          loginError.style.display = "block";
+        }
+        return;
+      }
 
-    const loginForm = document.getElementById('loginForm');
-    const loginEmail = document.getElementById('loginEmail');
-    const loginPassword = document.getElementById('loginPassword');
-    const loginError = document.getElementById('loginError');
+      if (passwordValue !== (storedAccount.password || "")) {
+        if (loginError) {
+          loginError.textContent = "Password incorrect. Please try again.";
+          loginError.style.display = "block";
+        }
+        return;
+      }
 
-    if (loginForm) {
-        loginForm.addEventListener('submit', function (event) {
-            event.preventDefault();
-            const emailValue = loginEmail?.value.trim() || '';
-            const passwordValue = loginPassword?.value || '';
-            const savedEmail = (localStorage.getItem('gamerEmail') || '').trim();
-            const savedPassword = localStorage.getItem('gamerPassword') || '';
-
-            if (!emailValue || !passwordValue) {
-                if (loginError) {
-                    loginError.textContent = 'Please enter both email and password.';
-                    loginError.style.display = 'block';
-                }
-                return;
-            }
-
-            if (!savedEmail || emailValue.toLowerCase() !== savedEmail.toLowerCase()) {
-                if (loginError) {
-                    loginError.textContent = 'Email not registered. Please sign up first.';
-                    loginError.style.display = 'block';
-                }
-                return;
-            }
-
-            if (passwordValue !== savedPassword) {
-                if (loginError) {
-                    loginError.textContent = 'Password incorrect. Please try again.';
-                    loginError.style.display = 'block';
-                }
-                return;
-            }
-
-            window.location.href = 'account.html';
-        });
-    }
+      window.location.replace("../index.html");
+    });
+  }
 });

@@ -1,95 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Home | GameDrop</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/index_css.css">
-</head>
-<body>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Orbitron:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/index_css.css" />
+  </head>
+  <body>
     <!-- NAVBAR -->
     <nav class="navbar">
-        <button id="menuBtn" class="nav__toggle">☰</button>
-        <a href="./index.html" class="brand-logo">GAMEDROP</a>
-        <div style="width: 24px;"></div> <!-- Spacer for flex alignment -->
+      <button id="menuBtn" class="nav__toggle">☰</button>
+      <a href="./index.html" class="brand-logo">GAMEDROP</a>
+      <div class="nav-spacer"></div>
     </nav>
 
     <!-- SIDEBAR MENU -->
     <aside id="sideMenu" class="sidebar">
-        <div class="sidebar__header">
-            <button id="closeBtn" class="nav__toggle">✕</button>
-            <div class="brand-logo">GAMEDROP</div>
+      <div class="sidebar__header">
+        <button id="closeBtn" class="nav__toggle">✕</button>
+        <div class="brand-logo">GAMEDROP</div>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="./index.html" class="active">Home</a>
+        <a href="./pages/about_us.html">About Us</a>
+        <a href="./pages/account.html">Account</a>
+      </nav>
+
+      <!-- THEME TOGGLE  -->
+      <div class="sidebar__footer">
+        <div class="theme-switch-wrapper">
+          <label class="theme-switch">
+            <input type="checkbox" id="themeToggle" aria-label="Toggle Theme" />
+            <span class="slider"></span>
+          </label>
         </div>
-        <nav class="sidebar__nav">
-            <a href="./index.html" class="active">Home</a>
-            <a href="./pages/about_us.html">About Us</a>
-            <a href="./pages/account.html">Account</a>
-        </nav>
-        
-<!-- THEME TOGGLE  -->
-        <div class="sidebar__footer">
-            <div class="theme-switch-wrapper">
-                <label class="theme-switch">
-                    <input type="checkbox" id="themeToggle" aria-label="Toggle Theme">
-                    <span class="slider"></span>
-                </label>
-            </div>
-            <small>&copy; 2026 GameDrop</small>
-        </div>
+        <small>&copy; 2026 GameDrop</small>
+      </div>
     </aside>
 
     <main class="container">
-        <!-- Hero Carousel Section -->
-        <h2 style="margin-bottom: 1rem;">New Releases</h2>
-        <div id="featuredContainer">
-            <!-- JS injects the Hero Slider here -->
+      <!-- Hero Carousel Section -->
+      <h2 class="section-title">New Releases</h2>
+      <div id="featuredContainer">
+        <!-- JS injects the Hero Slider here -->
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- Dynamic Catalogue Section -->
+      <section>
+        <h2 class="section-title">Full Catalogue</h2>
+        <div class="controls-bar">
+          <div class="control-group">
+            <label for="searchBar">Search Games</label>
+            <input
+              type="text"
+              id="searchBar"
+              placeholder="Search by title..."
+            />
+          </div>
+
+          <div class="control-group">
+            <label for="categoryFilter">Category</label>
+            <select id="categoryFilter">
+              <option value="all">All Categories</option>
+              <option value="Action RPG">Action RPG</option>
+              <option value="Survival">Survival</option>
+              <option value="Horror">Horror</option>
+              <option value="MOBA">MOBA</option>
+              <option value="Sandbox">Sandbox</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="sortFilter">Sort By</label>
+            <select id="sortFilter">
+              <option value="default">Default</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
         </div>
 
-        <hr style="border-color: var(--border-color); margin: 3rem 0;">
-
-        <!-- Dynamic Catalogue Section -->
-        <section>
-            <h2 style="margin-bottom: 1rem;">Full Catalogue</h2>
-            <div class="controls-bar">
-                <div class="control-group">
-                    <label for="searchBar">Search Games</label>
-                    <input type="text" id="searchBar" placeholder="Search by title...">
-                </div>
-                
-                <div class="control-group">
-                    <label for="categoryFilter">Category</label>
-                    <select id="categoryFilter">
-                        <option value="all">All Categories</option>
-                        <option value="Action RPG">Action RPG</option>
-                        <option value="Survival">Survival</option>
-                        <option value="Horror">Horror</option>
-                        <option value="MOBA">MOBA</option>
-                        <option value="Sandbox">Sandbox</option>
-                    </select>
-                </div>
-
-                <div class="control-group">
-                    <label for="sortFilter">Sort By</label>
-                    <select id="sortFilter">
-                        <option value="default">Default</option>
-                        <option value="price-asc">Price: Low to High</option>
-                        <option value="price-desc">Price: High to Low</option>
-                        <option value="name-asc">Name: A to Z</option>
-                    </select>
-                </div>
-            </div>
-
-            <div id="gamesGrid" class="games-grid">
-                <!-- JS injects catalogue here -->
-            </div>
-        </section>
-
+        <div id="gamesGrid" class="games-grid">
+          <!-- JS injects catalogue here -->
+        </div>
+      </section>
     </main>
 
     <script src="js/index_js.js"></script>
-</body>
+  </body>
 </html>

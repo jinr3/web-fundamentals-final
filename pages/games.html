@@ -1,75 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Game Details | GameDrop</title>
-    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/index_css.css">
-</head>
-<body>
-
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Orbitron:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/index_css.css" />
+  </head>
+  <body>
     <nav class="navbar">
-        <button id="menuBtn" class="nav__toggle">☰</button>
-        <a href="../index.html" class="brand-logo">GAMEDROP</a>
-        <div style="width: 24px;"></div>
+      <button id="menuBtn" class="nav__toggle">☰</button>
+      <a href="../index.html" class="brand-logo">GAMEDROP</a>
+      <div class="nav-spacer"></div>
     </nav>
 
     <aside id="sideMenu" class="sidebar">
-        <div class="sidebar__header">
-            <button id="closeBtn" class="nav__toggle">✕</button>
-            <div class="brand-logo">GAMEDROP</div>
+      <div class="sidebar__header">
+        <button id="closeBtn" class="nav__toggle">✕</button>
+        <div class="brand-logo">GAMEDROP</div>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="../index.html">Home</a>
+        <a href="about_us.html">About Us</a>
+        <a href="account.html">Account</a>
+      </nav>
+
+      <!-- THEME TOGGLE -->
+      <div class="sidebar__footer">
+        <div class="theme-switch-wrapper">
+          <label class="theme-switch">
+            <input type="checkbox" id="themeToggle" aria-label="Toggle Theme" />
+            <span class="slider"></span>
+          </label>
         </div>
-        <nav class="sidebar__nav">
-            <a href="../index.html">Home</a>
-            <a href="about_us.html">About Us</a>
-            <a href="account.html">Account</a>
-        </nav>
-        
-<!-- THEME TOGGLE -->
-        <div class="sidebar__footer">
-            <div class="theme-switch-wrapper">
-                <label class="theme-switch">
-                    <input type="checkbox" id="themeToggle" aria-label="Toggle Theme">
-                    <span class="slider"></span>
-                </label>
-            </div>
-        </div>
+      </div>
     </aside>
 
     <main class="container" id="gameDetailMain">
-        <!-- JS dynamically injects the game details here based on URL ID -->
-        <div id="gameInfoWrapper"></div>
+      <!-- JS dynamically injects the game details here based on URL ID -->
+      <div id="gameInfoWrapper"></div>
 
-        <!-- Interactive Review Module -->
-        <section class="reviews-section">
-            <h2 style="margin-bottom: 1rem;">Player Reviews</h2>
-            
-            <form id="reviewForm" class="review-form">
-                <p class="error-msg" id="errorMsg">Please select a rating and write a review.</p>
-                
-                <!-- Accessible Radio Buttons for Star Rating -->
-                <fieldset class="star-rating" id="starRating">
-                    <legend style="display:none;">Rate the game</legend>
-                    <input type="radio" id="star5" name="rating" value="5"><label for="star5" title="5 stars">★</label>
-                    <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 stars">★</label>
-                    <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 stars">★</label>
-                    <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 stars">★</label>
-                    <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 star">★</label>
-                </fieldset>
+      <!-- Interactive Review Module -->
+      <section class="reviews-section">
+        <h2 class="section-title">Player Reviews</h2>
 
-                <label for="reviewText" style="display:none;">Write your review</label>
-                <textarea id="reviewText" placeholder="Write your review here... (Press Ctrl + Enter to submit)"></textarea>
-                <span class="char-count" id="charCount">0/200 characters</span>
-                
-                <button type="submit" class="btn">Submit Review</button>
-            </form>
-            <div id="reviewsList">
-                <!-- Existing and JS injected reviews appear here -->
-            </div>
-        </section>
+        <form id="reviewForm" class="review-form">
+          <p class="error-msg" id="errorMsg">
+            Please select a rating and write a review.
+          </p>
+
+          <!-- Accessible Radio Buttons for Star Rating -->
+          <fieldset class="star-rating" id="starRating">
+            <legend class="visually-hidden">Rate the game</legend>
+            <input type="radio" id="star5" name="rating" value="5" /><label
+              for="star5"
+              title="5 stars"
+              >★</label
+            >
+            <input type="radio" id="star4" name="rating" value="4" /><label
+              for="star4"
+              title="4 stars"
+              >★</label
+            >
+            <input type="radio" id="star3" name="rating" value="3" /><label
+              for="star3"
+              title="3 stars"
+              >★</label
+            >
+            <input type="radio" id="star2" name="rating" value="2" /><label
+              for="star2"
+              title="2 stars"
+              >★</label
+            >
+            <input type="radio" id="star1" name="rating" value="1" /><label
+              for="star1"
+              title="1 star"
+              >★</label
+            >
+          </fieldset>
+
+          <label for="reviewText" class="visually-hidden"
+            >Write your review</label
+          >
+          <textarea
+            id="reviewText"
+            placeholder="Write your review here... (Press Ctrl + Enter to submit)"
+          ></textarea>
+          <span class="char-count" id="charCount">0/200 characters</span>
+
+          <button type="submit" class="btn">Submit Review</button>
+        </form>
+        <div id="reviewsList">
+          <!-- Existing and JS injected reviews appear here -->
+        </div>
+      </section>
     </main>
 
     <script src="../js/index_js.js"></script>
-</body>
+  </body>
 </html>

@@ -285,8 +285,10 @@ img {
   z-index: 120;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
   width: fit-content;
+  max-width: calc(100% - 2rem);
   margin: 1rem 0 0 1rem;
   padding: 0.6rem 0.9rem;
   border: 1px solid var(--line);
@@ -297,6 +299,7 @@ img {
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
@@ -508,6 +511,30 @@ img {
   display: flex;
   flex-direction: column;
   gap: var(--sp-4);
+}
+
+.dim-bar--80 {
+  --pct: 80%;
+}
+
+.dim-bar--75 {
+  --pct: 75%;
+}
+
+.dim-bar--55 {
+  --pct: 55%;
+}
+
+.dim-bar--50 {
+  --pct: 50%;
+}
+
+.dim-bar--45 {
+  --pct: 45%;
+}
+
+.dim-bar--40 {
+  --pct: 40%;
 }
 
 .dim-bar__label {

@@ -1,61 +1,61 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const authWrapper = document.getElementById('authWrapper');
-  const authForm = document.getElementById('authForm');
-  const progressBar = document.getElementById('progressBar');
-  const dots = document.querySelectorAll('.step-dot');
+document.addEventListener("DOMContentLoaded", () => {
+  const authWrapper = document.getElementById("authWrapper");
+  const authForm = document.getElementById("authForm");
+  const progressBar = document.getElementById("progressBar");
+  const dots = document.querySelectorAll(".step-dot");
 
   if (!authWrapper || !authForm || !progressBar) {
     return;
   }
 
   // Input references
-  const emailInput = document.getElementById('email');
-  const passwordInput = document.getElementById('password');
-  const confirmPasswordInput = document.getElementById('confirmPassword');
-  const passwordError = document.getElementById('passwordError');
-  const usernameInput = document.getElementById('username');
-  let usernameError = document.getElementById('usernameError');
-  const backButton = document.getElementById('backButton');
-  const profilePictureInput = document.getElementById('profilePicture');
-  const imagePreview = document.getElementById('imagePreview');
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const confirmPasswordInput = document.getElementById("confirmPassword");
+  const passwordError = document.getElementById("passwordError");
+  const usernameInput = document.getElementById("username");
+  let usernameError = document.getElementById("usernameError");
+  const backButton = document.getElementById("backButton");
+  const profilePictureInput = document.getElementById("profilePicture");
+  const imagePreview = document.getElementById("imagePreview");
   let currentStep = 1;
 
   if (!usernameError && usernameInput) {
-    usernameError = document.createElement('span');
-    usernameError.id = 'usernameError';
-    usernameError.className = 'error-message';
-    usernameError.textContent = 'Username is required';
-    usernameInput.insertAdjacentElement('afterend', usernameError);
+    usernameError = document.createElement("span");
+    usernameError.id = "usernameError";
+    usernameError.className = "error-message";
+    usernameError.textContent = "Username is required";
+    usernameInput.insertAdjacentElement("afterend", usernameError);
   }
 
   // Real-time error clearing when user edits their inputs
   if (confirmPasswordInput) {
-    confirmPasswordInput.addEventListener('input', () => {
-      passwordError?.classList.remove('visible');
+    confirmPasswordInput.addEventListener("input", () => {
+      passwordError?.classList.remove("visible");
     });
   }
 
   if (passwordInput) {
-    passwordInput.addEventListener('input', () => {
-      passwordError?.classList.remove('visible');
+    passwordInput.addEventListener("input", () => {
+      passwordError?.classList.remove("visible");
     });
   }
 
   if (profilePictureInput && imagePreview) {
-    profilePictureInput.addEventListener('change', () => {
+    profilePictureInput.addEventListener("change", () => {
       const file = profilePictureInput.files?.[0];
-      imagePreview.innerHTML = '';
+      imagePreview.innerHTML = "";
 
       if (!file) {
-        imagePreview.textContent = 'No image selected';
+        imagePreview.textContent = "No image selected";
         return;
       }
 
       const reader = new FileReader();
       reader.onload = (event) => {
-        const img = document.createElement('img');
+        const img = document.createElement("img");
         img.src = event.target?.result;
-        img.alt = 'Profile preview';
+        img.alt = "Profile preview";
         imagePreview.appendChild(img);
       };
       reader.readAsDataURL(file);
@@ -66,39 +66,41 @@ document.addEventListener('DOMContentLoaded', () => {
     currentStep = step;
 
     if (step === 1) {
-      authWrapper.className = 'auth-container';
+      authWrapper.className = "auth-container";
       updateProgress(1);
       setTimeout(() => emailInput?.focus(), 200);
     } else if (step === 2) {
-      authWrapper.className = 'auth-container show-step-2';
+      authWrapper.className = "auth-container show-step-2";
       updateProgress(2);
       setTimeout(() => passwordInput?.focus(), 200);
     } else if (step === 3) {
-      authWrapper.className = 'auth-container show-step-3';
+      authWrapper.className = "auth-container show-step-3";
       updateProgress(3);
-      setTimeout(() => document.getElementById('username')?.focus(), 200);
+      setTimeout(() => document.getElementById("username")?.focus(), 200);
     }
   }
 
   // Handle wizard step navigation loops
-  document.querySelectorAll('.next-btn').forEach(button => {
-    button.addEventListener('click', (e) => {
-      const targetStep = e.currentTarget.getAttribute('data-next');
+  document.querySelectorAll(".next-btn").forEach((button) => {
+    button.addEventListener("click", (e) => {
+      const targetStep = e.currentTarget.getAttribute("data-next");
 
       // Validate Step 1 (Email)
-      if (targetStep === '2') {
+      if (targetStep === "2") {
         if (!emailInput?.checkValidity()) return emailInput.reportValidity();
         showStep(2);
       }
       // Validate Step 2 (Password Match Check)
-      else if (targetStep === '3') {
+      else if (targetStep === "3") {
         // 1. Structural/HTML length checks
-        if (!passwordInput?.checkValidity()) return passwordInput.reportValidity();
-        if (!confirmPasswordInput?.checkValidity()) return confirmPasswordInput.reportValidity();
+        if (!passwordInput?.checkValidity())
+          return passwordInput.reportValidity();
+        if (!confirmPasswordInput?.checkValidity())
+          return confirmPasswordInput.reportValidity();
 
         // 2. Exact match logical verification
         if (passwordInput.value !== confirmPasswordInput.value) {
-          passwordError?.classList.add('visible');
+          passwordError?.classList.add("visible");
           confirmPasswordInput.focus();
           return;
         }
@@ -115,36 +117,66 @@ document.addEventListener('DOMContentLoaded', () => {
 
     dots.forEach((dot, index) => {
       if (index < step) {
-        dot.classList.add('active');
+        dot.classList.add("active");
       } else {
-        dot.classList.remove('active');
+        dot.classList.remove("active");
       }
     });
   }
 
   // Final step submission event listener
-  authForm.addEventListener('submit', (e) => {
+  authForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const username = usernameInput?.value || '';
-    const email = emailInput?.value || '';
-    const avatarImg = imagePreview?.querySelector('img');
+    const username = usernameInput?.value || "";
+    const email = emailInput?.value || "";
+    const avatarImg = imagePreview?.querySelector("img");
 
-    if (username.trim() !== '') {
-      usernameError?.classList.remove('visible');
+    if (username.trim() !== "") {
+      usernameError?.classList.remove("visible");
 
-      localStorage.setItem('gamerUsername', username);
-      localStorage.setItem('gamerEmail', email);
-      localStorage.setItem('gamerPassword', passwordInput?.value || '');
-      localStorage.setItem('gamerAvatar', avatarImg?.src || '');
+      const newAccount = {
+        username: username.trim(),
+        email: email.trim().toLowerCase(),
+        password: passwordInput?.value || "",
+        avatar: avatarImg?.src || "",
+      };
 
-      window.location.href = '../index.html';
+      let storedAccounts = [];
+      try {
+        const rawAccounts = localStorage.getItem("gamerAccounts");
+        storedAccounts = rawAccounts ? JSON.parse(rawAccounts) : [];
+      } catch (error) {
+        storedAccounts = [];
+      }
+
+      if (!Array.isArray(storedAccounts)) {
+        storedAccounts = [];
+      }
+
+      const existingIndex = storedAccounts.findIndex((account) => {
+        return (account.email || "").trim().toLowerCase() === newAccount.email;
+      });
+
+      if (existingIndex >= 0) {
+        storedAccounts[existingIndex] = newAccount;
+      } else {
+        storedAccounts.push(newAccount);
+      }
+
+      localStorage.setItem("gamerAccounts", JSON.stringify(storedAccounts));
+      localStorage.setItem("gamerUsername", newAccount.username);
+      localStorage.setItem("gamerEmail", newAccount.email);
+      localStorage.setItem("gamerPassword", newAccount.password);
+      localStorage.setItem("gamerAvatar", newAccount.avatar);
+
+      window.location.href = "../index.html";
     } else {
-      usernameError?.classList.add('visible');
+      usernameError?.classList.add("visible");
       usernameInput?.focus();
     }
   });
 
-  backButton?.addEventListener('click', function (e) {
+  backButton?.addEventListener("click", function (e) {
     e.preventDefault();
     e.stopPropagation();
 
@@ -155,7 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (window.history.length > 1) {
       window.history.back();
     } else {
-      window.location.href = '../index.html';
+      window.location.href = "../index.html";
     }
   });
 
