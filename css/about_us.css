@@ -1,237 +1,238 @@
-:root{
-    --link-color: rgb(104, 217, 255);
-    --primary-accent: rgb(104, 217, 255);
-    --card-bg: #151515eb;
+:root {
+  --link-color: rgb(104, 217, 255);
+  --primary-accent: rgb(104, 217, 255);
+  --card-bg: #151515eb;
 }
 
 body.light-mode {
-    --link-color: blue;
-    --card-bg: #d3d3d3;
+  --link-color: blue;
+  --card-bg: #ffffff;
 }
 
 /* --- About Us Page Layout --- */
-body{
-    background-color: var(--bg-base);
-    background-image: none;
+body {
+  background-color: var(--bg-base);
+  background-image: none;
 }
 
 body.light-mode {
-    background-color: var(--bg-base);
-    background-image: none;
+  background-color: var(--bg-base);
+  background-image: none;
 }
 
 header {
-    width: 100%;
-    overflow: hidden;
-    margin-bottom: 40px;
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 40px;
 }
 
 .about-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 60px 20px;
-    font-family: 'Exo 2', sans-serif;
-    color: var(--text-color);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  font-family: "Exo 2", sans-serif;
+  color: var(--text-color);
 }
 
 #group-photo {
-    width: 100%;
-    height: 700px;
-    object-fit: cover;
-    display: block;
-    margin: 0;
-    border-radius: 0;
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+  width: 100%;
+  height: 700px;
+  object-fit: cover;
+  display: block;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
 }
 
 @media (max-width: 768px) {
-    #group-photo {
-        height: 260px;
-    }
+  #group-photo {
+    height: 260px;
+  }
 }
 
 .about-intro {
-    text-align: center;
-    margin-bottom: 60px;
-    max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
+  text-align: center;
+  margin-bottom: 60px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.about-intro h2, .team-section h2,h3 {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: var(--text-color);
-    margin-bottom: 20px;
-    font-size: 2.2rem;
-    text-align: center;
+.about-intro h2,
+.team-section h2,
+h3 {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-color);
+  margin-bottom: 20px;
+  font-size: 2.2rem;
+  text-align: center;
 }
 
-.team-section h4{
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: var(--text-color);
-    margin-bottom: 1px;
-    font-size: 1.5rem;
-    text-align: center;
+.team-section h4 {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-color);
+  margin-bottom: 1px;
+  font-size: 1.5rem;
+  text-align: center;
 }
 
 /* --- The CSS Grid --- */
 .team-grid {
-    display: grid;
-    /* 1. Mobile First: One column */
-    grid-template-columns: 1fr; 
-    gap: 30px;
+  display: grid;
+  /* 1. Mobile First: One column */
+  grid-template-columns: 1fr;
+  gap: 30px;
 }
 
-/* 2. Tablet Viewport: Two columns */
+/* Tablet Viewport: Two columns */
 @media (min-width: 768px) {
-    .team-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-/* 3. Desktop Viewport: Three columns */
+/* Desktop Viewport: Three columns */
 @media (min-width: 1024px) {
-    .team-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
+  .team-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 /* --- Individual Team Card Styling --- */
 .team-card {
-    background-color: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    opacity: 0;
-    transform: translateY(36px);
-    pointer-events: none;
-    transition: opacity 1s ease, transform 1s ease, box-shadow 0.3s ease;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(36px);
+  pointer-events: none;
+  transition:
+    opacity 1s ease,
+    transform 1s ease,
+    box-shadow 0.3s ease;
 }
 
 .team-card.in-view {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .team-card.in-view:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 25px rgba(0, 217, 255, 0.1);
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 217, 255, 0.1);
 }
 
 .team-photo {
-    width: 130px;
-    height: 130px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid var(--border-color);
-    margin-bottom: 15px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--border-color);
+  margin-bottom: 15px;
 }
 
 .team-card h3 {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin-bottom: 5px;
-    font-size: 1.3rem;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin-bottom: 5px;
+  font-size: 1.3rem;
 }
 
 .team-role {
-    color: #a0a0a0;
-    font-style: italic;
-    font-size: 0.95rem;
-    margin-bottom: 15px;
+  color: #a0a0a0;
+  font-style: italic;
+  font-size: 0.95rem;
+  margin-bottom: 15px;
 }
 
 .card-divider {
-    width: 100%;
-    border: none;
-    border-top: 1px solid var(--border-color);
-    margin: 15px 0;
+  width: 100%;
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 15px 0;
 }
 
 .contribution-text {
-    text-align: left;
-    font-size: 0.9rem;
-    line-height: 1.5;
-    margin-bottom: 25px;
-    flex-grow: 1; /* Pushes the button to the bottom if text lengths vary */
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 25px;
+  flex-grow: 1;
 }
 
 .contribution-text strong {
-    color: var(--primary-accent);
-    display: block;
-    margin-bottom: 8px;
+  color: var(--primary-accent);
+  display: block;
+  margin-bottom: 8px;
 }
 
 /* --- Contribution List Styling --- */
 .contribution-list {
-    list-style-type: none; /* Removes default messy bullets */
-    padding-left: 0;
-    margin-top: 10px;
+  list-style-type: none;
+  padding-left: 0;
+  margin-top: 10px;
 }
 
 .contribution-list li {
-    font-size: 0.85rem;
-    line-height: 1.5;
-    margin-bottom: 8px;
-    padding-left: 15px;
-    position: relative;
-    color: var(--text-color);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 8px;
+  padding-left: 15px;
+  position: relative;
+  color: var(--text-color);
 }
 
 /* Custom CSS Bullet Point */
 .contribution-list li::before {
-    content: "▹"; /* Cool geometric arrow for a gaming vibe */
-    position: absolute;
-    left: 0;
-    top: 0;
-    font-weight: bold;
+  content: "▹";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: bold;
 }
 
 .contribution-list strong {
-    color: var(--text-color); /* Keeps the sub-headings white for readability */
-    display: inline;
-    margin-bottom: 0;
+  color: var(--text-color);
+  display: inline;
+  margin-bottom: 0;
 }
-/* Specific styling for the portfolio button */
+
 .portfolio-link {
-    width: 100%;
-    text-align: center;
-    box-sizing: border-box;
-    display: block;
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+  display: block;
 }
 
 .btn {
-    display: inline-block;
-    padding: 12px 24px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Matches your gaming theme */
-    font-size: 1rem;
-    font-weight: bold;
-    text-align: center;
-    text-transform: uppercase;
-    text-decoration: none; /* Removes underlines from <a> tags */
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.3s ease; /* Smooth hover animations */
-    border: none;
+  display: inline-block;
+  padding: 12px 24px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
 }
 
-/* The Primary Color Modifier */
+/* Primary color */
 .primary-btn {
-    background-color: rgb(0, 208, 255); /* Neon green for a techy, gaming vibe */
-    color: #121212; /* Dark text for contrast against the neon background */
-    box-shadow: 0 4px 10px rgba(0, 215, 160, 0.2);
+  background-color: rgb(0, 208, 255);
+  color: #121212;
+  box-shadow: 0 4px 10px rgba(0, 215, 160, 0.2);
 }
 
 /* Hover Effect for Primary Button */
 .primary-btn:hover {
-    background-color: #00e5ff; /* Slightly brighter on hover */
-    transform: translateY(-2px); /* Lifts the button slightly */
-    box-shadow: 0 6px 15px rgba(0, 193, 215, 0.4);
+  background-color: #00e5ff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 193, 215, 0.4);
 }
-    
-
-    
-

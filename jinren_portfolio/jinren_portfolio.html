@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chien Jin Ren — Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Chien Jin Ren, Software Engineering student."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/index_css.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+  </head>
+
+  <!-- <br> tag became <br /> because of prettier and auto formatting on save. -->
+
+  <body class="theme-light">
+    <!-- ================================================================= -->
+    <!-- Nav Bar -->
+    <nav class="navbar">
+      <button id="menuBtn" class="nav__toggle">☰</button>
+      <a href="../index.html" class="brand-logo">GAMEDROP</a>
+      <div style="width: 24px"></div>
+      <!-- Spacer for flex alignment -->
+    </nav>
+
+    <!-- Side Bar Menu -->
+    <aside id="sideMenu" class="sidebar">
+      <div class="sidebar__header">
+        <button id="closeBtn" class="nav__toggle">✕</button>
+        <div class="brand-logo">GAMEDROP</div>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="../index.html">Home</a>
+        <a href="../pages/about_us.html" class="active">About Us</a>
+        <a href="../pages/account.html">Account</a>
+      </nav>
+
+      <!-- Theme Toggle  -->
+      <div class="sidebar__footer">
+        <div class="theme-switch-wrapper">
+          <label class="theme-switch">
+            <input type="checkbox" id="themeToggle" aria-label="Toggle Theme" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <small>&copy; 2026 GameDrop</small>
+      </div>
+    </aside>
+
+    <!-- ================================================================= -->
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <button id="backBtn" class="portfolio-back-btn" type="button" aria-label="Go back to previous page">
+      ← Back
+    </button>
+
+    <div class="page-shell">
+      <aside class="site-nav" aria-label="Section navigation">
+        <nav class="site-nav__links" id="primaryNav" aria-label="Primary">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main id="main">
+        <section class="hero" id="hero" aria-label="Introduction">
+          <div class="hero__inner">
+            <img
+              class="print-photo"
+              src="assets/Picture1.jpg"
+              alt="My Profile Picture"
+            />
+
+            <div class="hero__text">
+              <p class="dwg-label">SEC. 00 — COVER</p>
+              <h1 class="hero__name">Chien&nbsp;Jin&nbsp;Ren</h1>
+              <p class="hero__role">Software Engineering Student</p>
+              <p class="hero__tagline">
+                A highly driven undergraduate student with a passion for
+                front-end development, accessibility, and creating user-friendly
+                web applications. Always seek to learn and grow in the field of
+                software engineering to form a solid foundation for my future
+                path.
+              </p>
+              <div class="hero__meta">
+                <div class="hero__meta-item">
+                  <span>DISCIPLINE</span>
+                  <strong>Software Engineering</strong>
+                </div>
+                <div class="hero__meta-item">
+                  <span>SPECIALISATION</span>
+                  <strong>Front-End Development</strong>
+                </div>
+                <div class="hero__meta-item">
+                  <span>LOCATION</span>
+                  <strong>Puchong, Selangor, Malaysia</strong>
+                </div>
+              </div>
+              <p class="print-contact">
+                jin2107@gmail.com &nbsp;&middot;&nbsp;
+                github.com/jinr3&nbsp;&middot;&nbsp; in/chien-jin-ren-a893283b3
+              </p>
+            </div>
+          </div>
+          <div class="ruler" aria-hidden="true"></div>
+        </section>
+
+        <!-- About -->
+        <section class="section" id="about" aria-labelledby="about-heading">
+          <div class="section__inner about-grid">
+            <div class="section__heading">
+              <p class="dwg-label">SEC. 01</p>
+              <h2 id="about-heading">About</h2>
+            </div>
+
+            <div class="about-grid__profile">
+              <img
+                class="about-grid__photo"
+                src="assets/Picture1.jpg"
+                alt="My Profile Picture"
+              />
+            </div>
+
+            <div class="about-grid__bio">
+              <p>
+                I'm a Software Engineering student focused on building web
+                applications that are functional first and polished second
+                &mdash; though I've come to enjoy the polishing more than I
+                expected to. My coursework and personal projects lean toward
+                front-end architecture, clean component structure, and
+                interfaces that don't make the user think twice.
+                <br />
+                I work well in structured team environments, treat documentation
+                as part of the deliverable, and I'm currently building toward a
+                full-stack specialisation with a focus on accessible,
+                standards-compliant front-ends.
+              </p>
+            </div>
+
+            <div class="about-grid__specs">
+              <table class="spec-table">
+                <caption class="sr-only">
+                  Quick specifications
+                </caption>
+                <tbody>
+                  <tr>
+                    <th scope="row">Year</th>
+                    <td>1st Year, Bachelor of Software Engineering(Hons)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Track</th>
+                    <td>Software Engineering</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Interests</th>
+                    <td>
+                      Front-end, Accessibility, Developer Experience, User
+                      Experience, 3D Modeling, Video Editing, Animation, Game
+                      Development
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Status</th>
+                    <td class="spec-table__ok">Open to internships</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Skills -->
+        <section
+          class="section section--tint"
+          id="skills"
+          aria-labelledby="skills-heading"
+        >
+          <div class="section__inner">
+            <div class="section__heading">
+              <p class="dwg-label">SEC. 02</p>
+              <h2 id="skills-heading">Technical Skills</h2>
+            </div>
+
+            <div class="skills-grid">
+              <div class="skill-group">
+                <h3>Languages</h3>
+                <ul class="dim-list">
+                  <li class="dim-bar" style="--pct: 75%">
+                    <div class="dim-bar__label">
+                      <span>HTML &amp; CSS</span
+                      ><span class="dim-bar__val">75</span>
+                    </div>
+                    <div
+                      class="dim-bar__track"
+                      role="progressbar"
+                      aria-valuenow="75"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-label="HTML and CSS proficiency 75 percent"
+                    >
+                      <div class="dim-bar__fill"></div>
+                    </div>
+                  </li>
+                  <li class="dim-bar" style="--pct: 75%">
+                    <div class="dim-bar__label">
+                      <span>Python</span><span class="dim-bar__val">75</span>
+                    </div>
+                    <div
+                      class="dim-bar__track"
+                      role="progressbar"
+                      aria-valuenow="75"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-label="Python proficiency 75 percent"
+                    >
+                      <div class="dim-bar__fill"></div>
+                    </div>
+                  </li>
+                  <li class="dim-bar" style="--pct: 55%">
+                    <div class="dim-bar__label">
+                      <span>Java</span><span class="dim-bar__val">55</span>
+                    </div>
+                    <div
+                      class="dim-bar__track"
+                      role="progressbar"
+                      aria-valuenow="55"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-label="Java proficiency 55 percent"
+                    >
+                      <div class="dim-bar__fill"></div>
+                    </div>
+                  </li>
+
+                  <li class="dim-bar" style="--pct: 50%">
+                    <div class="dim-bar__label">
+                      <span>JavaScript</span
+                      ><span class="dim-bar__val">50</span>
+                    </div>
+                    <div
+                      class="dim-bar__track"
+                      role="progressbar"
+                      aria-valuenow="50"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-label="JavaScript proficiency 50 percent"
+                    >
+                      <div class="dim-bar__fill"></div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="skill-group">
+                <h3>Tools &amp; Platforms</h3>
+                <ul class="dim-list">
+                  <li class="dim-bar" style="--pct: 80%">
+                    <div class="dim-bar__label">
+                      <span>Git &amp; GitHub</span
+                      ><span class="dim-bar__val">80</span>
+                    </div>
+                    <div
+                      class="dim-bar__track"
+                      role="progressbar"
+                      aria-valuenow="80"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-label="Git and GitHub proficiency 80 percent"
+                    >
+                      <div class="dim-bar__fill"></div>
+                    </div>
+                  </li>
+
+                  <li class="dim-bar" style="--pct: 45%">
+                    <div class="dim-bar__label">
+                      <span>DaVinci Resolve</span
+                      ><span class="dim-bar__val">45</span>
+                    </div>
+                    <div
+                      class="dim-bar__track"
+                      role="progressbar"
+                      aria-valuenow="45"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-label="DaVinci Resolve proficiency 45 percent"
+                    >
+                      <div class="dim-bar__fill"></div>
+                    </div>
+                  </li>
+
+                  <li class="dim-bar" style="--pct: 40%">
+                    <div class="dim-bar__label">
+                      <span>Render</span><span class="dim-bar__val">40</span>
+                    </div>
+                    <div
+                      class="dim-bar__track"
+                      role="progressbar"
+                      aria-valuenow="40"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-label="Render proficiency 40 percent"
+                    >
+                      <div class="dim-bar__fill"></div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Projects -->
+        <section
+          class="section"
+          id="projects"
+          aria-labelledby="projects-heading"
+        >
+          <div class="section__inner">
+            <div class="section__heading">
+              <p class="dwg-label">FIG. 03</p>
+              <h2 id="projects-heading">Selected Projects</h2>
+            </div>
+
+            <div class="projects-grid">
+              <article class="project-card">
+                <p class="project-card__code">Project&ndash;01</p>
+                <h3>GameDrop</h3>
+                <p class="project-card__desc">
+                  GameDrop is an academic project built by a team of three
+                  developers to explore the core pillars of front-end web
+                  development. As part of our coursework, we stepped away from
+                  modern shortcuts to build a platform using only pure HTML,
+                  CSS, and vanilla JavaScript. From engineering secure
+                  client-side authentication to designing responsive CSS Grids
+                  and dynamic product catalogues, this storefront demonstrates
+                  our mastery of native web technologies.
+                </p>
+
+                <p class="project-card__desc">
+                  Responsible Pages:
+                  <strong>Login, Sign Up, About Us, Account</strong>
+                </p>
+                <ul class="project-card__tags">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+              </article>
+
+              <article class="project-card">
+                <p class="project-card__code">Project&ndash;02</p>
+                <h3>Personal Portfolio Page</h3>
+                <p class="project-card__desc">
+                  I am a front-end developer and academic researcher. This
+                  website serves as my individual portfolio submission for the
+                  WEB1201/WEB2014 Web Fundamentals module. Designed to simulate
+                  a professional digital CV, this page was built entirely
+                  without external frameworks. It functions as a technical
+                  showcase of advanced CSS layouts (Grid and Flexbox), pure
+                  CSS-driven keyframe animations, and a customized
+                  <code>@media print</code> stylesheet designed to format the
+                  page into a clean, downloadable paper resume.
+                </p>
+                <ul class="project-card__tags">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Education -->
+        <section
+          class="section section--tint"
+          id="education"
+          aria-labelledby="education-heading"
+        >
+          <div class="section__inner">
+            <div class="section__heading">
+              <p class="dwg-label">SEC. 04</p>
+              <h2 id="education-heading">Education</h2>
+            </div>
+
+            <ol class="timeline">
+              <li class="timeline__item">
+                <p class="timeline__date">Apr 2026 &ndash; Present</p>
+                <h3>Bachelor in Software Engineering (Hons)</h3>
+                <p>
+                  Sunway University &middot; Faculty of Engineering and
+                  Technology
+                </p>
+                <p class="timeline__note">
+                  Activities and societies: Sunway Tech Club & Google Developer
+                  Group(GDG) Sunway
+                  <br />
+                  Skills: HTML, CSS, JavaScript, Python
+                </p>
+              </li>
+
+              <li class="timeline__item">
+                <p class="timeline__date">Apr 2025 &ndash; Apr 2026</p>
+                <h3>Foundation in Arts (FIA)</h3>
+                <p>Sunway College</p>
+                <p class="timeline__note">
+                  Skills: Java
+                  <br />
+                  Activities and societies: Sunway Tech Club & Sunway Badminton
+                  Club
+                  <br />
+                  CGPA: 3.82
+                </p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- print/export -->
+        <section
+          class="section cv-section"
+          id="cv"
+          aria-labelledby="cv-heading"
+        >
+          <div class="section__inner cv-section__inner">
+            <h2 id="cv-heading" class="sr-only">Print Portfolio</h2>
+            <p class="dwg-label">SEC. 05 — DOCUMENT EXPORT</p>
+            <button class="btn-outline" id="printButton" type="button">
+              <span>Print / Save as PDF</span>
+            </button>
+            <p class="cv-section__status">
+              "Hello! Thank you for taking the time to review my portfolio. If
+              you would like to save a copy for your records, please click the
+              button above to print or save this page as a PDF. The print
+              stylesheet has been optimized for a clean and professional
+              appearance, ensuring that the content is well-formatted and easy
+              to read. Please note that the print version may differ slightly
+              from the on-screen display, but all essential information will be
+              preserved." <br />
+              -Chien Jin Ren
+            </p>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <footer class="footer" id="contact" aria-labelledby="contact-heading">
+          <div class="section__inner">
+            <div class="section__heading">
+              <p class="dwg-label">SEC. 06</p>
+              <h2 id="contact-heading">Contact</h2>
+            </div>
+
+            <ul class="contact-list">
+              <li>
+                <span>Email</span>
+                <a href="mailto:jinn2107@gmail.com">jinn2107@gmail.com</a>
+              </li>
+
+              <li>
+                <span>GitHub</span
+                ><a href="https://github.com/jinr3">github.com/jinr3</a>
+              </li>
+
+              <li>
+                <span>LinkedIn</span>
+                <a href="https://linkedin.com/in/chien-jin-ren-a893283b3"
+                  >in/chien-jin-ren-a893283b3</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <p class="footer__copyright">
+            &copy; 2026 Chien Jin Ren. All rights reserved.
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <script src="../js/index_js.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

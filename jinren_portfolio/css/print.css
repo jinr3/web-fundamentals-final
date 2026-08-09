@@ -1,0 +1,296 @@
+@media print {
+  @page {
+    size: A4;
+    margin: 1.6cm 1.8cm;
+  }
+
+  /* ---------- Force print-safe color tokens ----------
+     Components like .project-card and .section--tint pull their
+     background from these variables (e.g. `background: var(--paper)`).
+     If dark mode happens to be on when the person prints, those
+     tokens resolve to near-black — and now that print-color-adjust
+     forces backgrounds to actually render (see below), that dark
+     background would print too. Resetting the tokens here means
+     every component built on them is automatically print-safe,
+     regardless of which theme was active on screen. */
+  :root,
+  :root[data-theme="dark"] {
+    --paper: #ffffff;
+    --paper-tint: #ffffff;
+    --ink: #111111;
+    --ink-soft: #444444;
+    --blue: #1a1a1a;
+    --blue-bright: #1a1a1a;
+    --teal: #1a1a1a;
+    --line: #999999;
+    --annotation: #333333;
+    --ok: #111111;
+  }
+
+  /* ---------- Remove everything that's web-only UI ---------- */
+  .corner-mark,
+  .brand-mark,
+  .site-nav,
+  .theme-toggle,
+  .ruler,
+  .skip-link,
+  .dwg-label,
+  .cv-section,
+  .footer,
+  .about-grid__profile,
+  .portfolio-back-btn {
+    display: none !important;
+  }
+
+  /* The aside nav is hidden above, so collapse the grid back to a
+     single flowing column for the printed page. */
+  .page-shell {
+    display: block !important;
+  }
+
+  /* ---------- Base document reset ---------- */
+  * {
+    box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+    /* Force browsers to actually print background colors — without
+       this, Chrome/Edge/Firefox silently skip `background` on
+       print unless the user manually enables "background graphics"
+       in the print dialog. This is why the skill bars were
+       rendering blank/white. */
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    padding-right: 0 !important;
+  }
+
+  body {
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  a {
+    color: #111111 !important;
+    text-decoration: none;
+  }
+  a[href]::after {
+    content: "";
+  } /* don't print raw URLs inline */
+
+  /* ---------- Resume-style header (print-only) ---------- */
+  .print-contact {
+    display: block;
+    margin-top: 0.35cm;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9pt;
+    color: #333333 !important;
+    letter-spacing: 0.01em;
+  }
+
+  .print-photo {
+    display: block !important;
+    width: 2.7cm;
+    height: 2.7cm;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1pt solid #999999;
+    flex-shrink: 0;
+  }
+
+  .hero {
+    padding: 0 0 0.4cm;
+    border-bottom: 1.5pt solid #111111;
+    margin-bottom: 0.5cm;
+    page-break-after: avoid;
+  }
+  .hero__inner {
+    padding: 0;
+    max-width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6cm;
+  }
+  .hero__text {
+    flex: 1;
+    min-width: 0;
+  }
+  .hero__name {
+    font-size: 24pt;
+    color: #111111 !important;
+    text-shadow: none !important;
+  }
+  .hero__role {
+    font-size: 11pt;
+    color: #333333 !important;
+    margin-top: 0.1cm;
+  }
+  .hero__tagline {
+    font-size: 9.5pt;
+    color: #333333 !important;
+    margin-top: 0.2cm;
+    max-width: 100%;
+  }
+  .hero__meta {
+    margin-top: 0.3cm;
+    gap: 0.8cm;
+  }
+  .hero__meta-item span {
+    font-size: 7pt;
+  }
+  .hero__meta-item strong {
+    font-size: 9.5pt;
+  }
+
+  /* ---------- Section rhythm ---------- */
+  .section {
+    background: transparent !important;
+  }
+  .section__inner {
+    max-width: 100%;
+    padding: 0.35cm 0;
+  }
+  .section__heading {
+    margin-bottom: 0.3cm;
+  }
+  .section__heading h2 {
+    font-family: "Inter", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 12.5pt;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #111111 !important;
+  }
+  .section__heading::after {
+    border-bottom: 1pt solid #111111 !important;
+    margin-top: 0.15cm;
+  }
+
+  section {
+    page-break-inside: avoid;
+  }
+
+  /* ---------- About ---------- */
+  .about-grid {
+    display: block;
+  }
+
+  .about-grid__bio p {
+    border-style: none !important;
+    font-size: 9.5pt;
+    margin-bottom: 0.25cm;
+  }
+  .about-grid__specs {
+    margin-top: 0.3cm;
+  }
+  .spec-table {
+    border-color: #999999 !important;
+    font-size: 9pt;
+  }
+  .spec-table th,
+  .spec-table td {
+    border-color: #dddddd !important;
+    padding: 0.12cm 0.25cm;
+  }
+  .spec-table__ok {
+    color: #111111 !important;
+    font-weight: 700;
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6cm;
+  }
+  .skill-group h3 {
+    font-size: 10pt;
+    margin-bottom: 0.2cm;
+  }
+  .dim-list {
+    gap: 0.22cm;
+  }
+  .dim-bar__label {
+    font-size: 8.5pt;
+  }
+  .dim-bar__val {
+    color: #333333 !important;
+  }
+  .dim-bar__track {
+    height: 0.2cm;
+    border: 1pt solid #999999 !important;
+    background: #e2e2e2 !important;
+    background-image: none !important;
+  }
+  .dim-bar__fill {
+    background: #111111 !important;
+    width: var(--pct) !important;
+  }
+
+  /* ---------- Projects ---------- */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4cm;
+  }
+  .project-card {
+    border-color: #cccccc !important;
+    padding: 0.3cm;
+    page-break-inside: avoid;
+  }
+  .project-card:hover,
+  .project-card:focus-within {
+    transform: none !important;
+  }
+  .project-card__code {
+    color: #666666 !important;
+    font-size: 7pt;
+  }
+  .project-card h3 {
+    font-size: 11pt;
+  }
+  .project-card__desc {
+    font-size: 8.5pt;
+    color: #333333 !important;
+  }
+  .project-card__tags {
+    font-size: 6.5pt;
+    gap: 0.15cm;
+  }
+  .project-card__tags li {
+    border-color: #cccccc !important;
+    color: #444444 !important;
+  }
+
+  /* ---------- Education ---------- */
+  .timeline {
+    gap: 0.35cm;
+  }
+  .timeline__item {
+    border-left-color: #999999 !important;
+    page-break-inside: avoid;
+  }
+  .timeline__date {
+    color: #555555 !important;
+    font-size: 8pt;
+  }
+  .timeline__item h3 {
+    font-size: 11pt;
+  }
+  .timeline__item p {
+    font-size: 9pt;
+    color: #333333 !important;
+  }
+}
