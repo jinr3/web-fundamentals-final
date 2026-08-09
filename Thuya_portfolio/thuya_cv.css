@@ -2,7 +2,6 @@ html {
     scroll-behavior: smooth;
 }
 
-/* Subtle dot-matrix background pattern */
 body::before {
     content: '';
     position: fixed;
@@ -118,7 +117,6 @@ body::before {
     }
 }
 
-/* Creative Image Frame Effect */
 .about-image-container {
     padding-top: 10px;
     padding-left: 10px;
@@ -162,7 +160,6 @@ body::before {
     filter: grayscale(0%);
 }
 
-/* Clearer text rendering */
 .about-text p, .project-desc, .project-role, .time-desc, .time-subtitle {
     color: var(--text-main);
     opacity: 0.85; 
@@ -364,7 +361,6 @@ body::before {
     margin: 0 auto;
 }
 
-/* Fixed Print Button Hover */
 .print-action-btn {
     padding: 1rem 2.5rem;
     margin-bottom: 2rem;
@@ -399,10 +395,6 @@ body::before {
 .contact-table a:hover {
     text-decoration: underline;
 }
-
-/* =========================================
-   PERFECT PAPER PRINT CALIBRATION
-   ========================================= */
 @media print {
     * {
         -webkit-print-color-adjust: exact !important;
@@ -420,14 +412,12 @@ body::before {
 
     @page { margin: 1cm 1.5cm; }
 
-    /* Force a clean white background for perfect, fast printing */
     body {
         background-color: #ffffff !important; 
         color: #000000 !important;
         margin: 0 !important;
     }
 
-    /* Remove the dot background when printing */
     body::before {
         display: none !important;
     }
@@ -443,7 +433,6 @@ body::before {
         page-break-inside: avoid;
     }
 
-    /* Force all text to high-contrast ink-friendly colors */
     .sec-title, .skills-col-title, .project-name, .time-title, .col-data { 
         color: #111827 !important; 
     }
@@ -453,14 +442,12 @@ body::before {
         opacity: 1 !important;
     }
     
-    /* Keep accents looking professional on paper */
     .sec-num, .skill-info span:last-child, .project-tag, .time-date, .contact-table a { 
         color: #2563eb !important; 
     }
     
     .status-open { color: #059669 !important; }
 
-    /* Borders */
     .info-table, .project-card, .tech-tags span, .section-header {
         border-color: #d1d5db !important;
         background-color: transparent !important;
@@ -472,7 +459,6 @@ body::before {
     .about-image-wrapper::after { border-color: #2563eb !important; }
     .about-img { filter: grayscale(0%) !important; border-color: #d1d5db !important; }
 
-    /* Fix skill bars for print without relying on animations */
     .skill-track { background-color: #e5e7eb !important; }
     .skill-fill {
         animation: none !important;
