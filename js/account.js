@@ -22,15 +22,49 @@ document.addEventListener("DOMContentLoaded", () => {
   const savedEmail = localStorage.getItem("gamerEmail") || "";
   const savedAvatar = localStorage.getItem("gamerAvatar") || "";
 
-  if (!savedUsername || !savedEmail) {
-    window.location.href = "signin.html";
+  let storedAccount = null;
+  try {
+    const rawAccounts = localStorage.getItem("gamerAccounts");
+    if (rawAccounts) {
+      const parsedAccounts = JSON.parse(rawAccounts);
+      if (Array.isArray(parsedAccounts)) {
+        storedAccount =
+          parsedAccounts.find(function (account) {
+            const candidateEmail = (account.email || "").trim().toLowerCase();
+            const currentEmail = (savedEmail || "").trim().toLowerCase();
+            return (
+              candidateEmail &&
+              (!currentEmail || candidateEmail === currentEmail)
+            );
+          }) ||
+          parsedAccounts[0] ||
+          null;
+      }
+    }
+  } catch (error) {
+    storedAccount = null;
+  }
+
+  const resolvedEmail = (storedAccount?.email || savedEmail || "")
+    .trim()
+    .toLowerCase();
+  const resolvedUsername =
+    storedAccount?.username || savedUsername || resolvedEmail.split("@")[0];
+
+  if (!resolvedEmail) {
+    window.location.href = "access.html";
     return;
   }
 
-  profileUsername.textContent = savedUsername;
-  profileEmail.textContent = savedEmail;
-  profileAvatar.src = savedAvatar || "../images/placeholder.jpg";
-  profileAvatar.alt = `${savedUsername}'s avatar`;
+  const displayName = resolvedUsername;
+  const displayEmail = resolvedEmail;
+  const displayAvatar =
+    storedAccount?.avatar || savedAvatar || "../images/placeholder.jpg";
+
+  profileUsername.textContent = displayName;
+  profileEmail.textContent = displayEmail;
+  profileAvatar.src = displayAvatar;
+  profileAvatar.alt = `${displayName}'s avatar`;
 
   signOutButton?.addEventListener("click", () => {
     localStorage.removeItem("gamerUsername");

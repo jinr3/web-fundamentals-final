@@ -74,7 +74,21 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      window.location.replace("../index.html");
+      localStorage.setItem(
+        "gamerUsername",
+        storedAccount.username || (emailValue || "").split("@")[0],
+      );
+      localStorage.setItem(
+        "gamerEmail",
+        (storedAccount.email || emailValue).trim().toLowerCase(),
+      );
+      localStorage.setItem(
+        "gamerPassword",
+        storedAccount.password || passwordValue,
+      );
+      localStorage.setItem("gamerAvatar", storedAccount.avatar || "");
+
+      window.location.replace("./account.html");
     });
   }
 });
