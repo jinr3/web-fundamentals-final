@@ -9,7 +9,7 @@
        body text. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./css/junhei_cv.css">
   <link rel="stylesheet" href="./css/junhei_print.css" media="print">
@@ -49,13 +49,56 @@
 
     <!-- Intro -->
     <section class="hero">
+      <div class="hero__portrait">
+        <div class="portrait-frame">
+          <div class="portrait-frame__ring" aria-hidden="true"></div>
+          <div class="portrait-frame__img-wrap">
+            <img
+              id="portraitImg"
+              class="portrait-frame__img"
+              src="..//images/Picture2.png"
+              alt="Portrait of Choy Jun Hei"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            >
+            <span class="portrait-frame__fallback">CJH</span>
+          </div>
+          <span class="portrait-frame__corner tl" aria-hidden="true"></span>
+          <span class="portrait-frame__corner tr" aria-hidden="true"></span>
+          <span class="portrait-frame__corner bl" aria-hidden="true"></span>
+          <span class="portrait-frame__corner br" aria-hidden="true"></span>
+        </div>
+        <p class="portrait-frame__status"><span class="status-dot" aria-hidden="true"></span>Status: Online</p>
+      </div>
       <h1>Choy Jun Hei</h1>
       <p class="role">Interactive JavaScript Engineer</p>
       <button id="downloadCv" class="btn">Download CV</button>
     </section>
 
+    <!-- Section navigator: jumps to any section below -->
+    <nav class="nav-console" aria-label="Jump to section">
+      <div class="nav-console__track">
+        <a href="#about" class="nav-console__item" data-target="about">
+          <span class="nav-console__idx">01</span><span class="nav-console__label">About</span>
+        </a>
+        <a href="#skills" class="nav-console__item" data-target="skills">
+          <span class="nav-console__idx">02</span><span class="nav-console__label">Skills</span>
+        </a>
+        <a href="#projects" class="nav-console__item" data-target="projects">
+          <span class="nav-console__idx">03</span><span class="nav-console__label">Projects</span>
+        </a>
+        <a href="#education" class="nav-console__item" data-target="education">
+          <span class="nav-console__idx">04</span><span class="nav-console__label">Education</span>
+        </a>
+        <a href="#contact" class="nav-console__item" data-target="contact">
+          <span class="nav-console__idx">05</span><span class="nav-console__label">Contact</span>
+        </a>
+      </div>
+      <div class="nav-console__indicator" aria-hidden="true"></div>
+    </nav>
+
     <!-- About -->
-    <section class="section">
+    <section id="about" class="section">
+      <p class="eyebrow">// 01</p>
       <h2>About Me</h2>
       <p>
         I'm an aspiring software engineering student looking to create useful applications for the world. 
@@ -68,7 +111,8 @@
     </section>
 
     <!-- Skills -->
-    <section class="section">
+    <section id="skills" class="section">
+      <p class="eyebrow">// 02</p>
       <h2>Skills</h2>
 
       <div class="skill">
@@ -93,7 +137,8 @@
     </section>
 
     <!-- Projects -->
-    <section class="section">
+    <section id="projects" class="section">
+      <p class="eyebrow">// 03</p>
       <h2>Projects</h2>
 
       <div class="project">
@@ -113,7 +158,8 @@
     </section>
 
     <!-- Education -->
-    <section class="section">
+    <section id="education" class="section">
+      <p class="eyebrow">// 04</p>
       <h2>Education</h2>
   
       <p>Bachelor of Software Engineering, Sunway University, 2025 - Present</p>
@@ -122,9 +168,10 @@
     </section>
 
     <!-- Contact -->
-    <section class="section">
+    <section id="contact" class="section">
+      <p class="eyebrow">// 05</p>
       <h2>Contact</h2>
-      <p><a href="mailto:	25037664@imail.sunway.edu.my">	25037664@imail.sunway.edu.my</a></p>
+      <p><a href="mailto:junhey04@gmail.com">junhey04@gmail.com</a></p>
       <p><a href="https://github.com/Akii0426" target="_blank" rel="noopener">github.com/Akii0426</a></p>
       <p><a href="https://www.linkedin.com/in/jun-hei-a9616b268/" target="_blank" rel="noopener">linkedin.com/in/jun-hei-a9616b268</a></p>
     </section>

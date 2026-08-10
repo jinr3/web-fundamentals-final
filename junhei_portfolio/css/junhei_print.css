@@ -1,11 +1,24 @@
 /* Print styles — used when the "Download CV" button opens the print dialog */
 @media print {
-  .navbar, .sidebar, .btn {
+  .navbar, .sidebar, .btn, .nav-console {
     display: none !important;
   }
   body {
     background: #fff !important;
     color: #000 !important;
+  }
+  body::before {
+    display: none !important;
+  }
+  .portrait-frame__ring {
+    display: none !important;
+  }
+  .status-dot {
+    animation: none !important;
+    box-shadow: none !important;
+  }
+  .portrait-frame__img-wrap {
+    box-shadow: none !important;
   }
   .section {
     border-bottom: 1px solid #ccc;
