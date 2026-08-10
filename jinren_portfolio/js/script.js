@@ -128,19 +128,6 @@
   /* ---------------------------------------------------------
      Initialize all functions on DOMContentLoaded
   --------------------------------------------------------- */
-  function initBackButton() {
-    var backBtn = document.getElementById("backBtn");
-    if (!backBtn) return;
-
-    backBtn.addEventListener("click", function () {
-      if (window.history.length > 1) {
-        window.history.back();
-      } else {
-        window.location.href = "../index.html";
-      }
-    });
-  }
-
   document.addEventListener("DOMContentLoaded", function () {
     initThemeToggle();
     initScrollSpy();
