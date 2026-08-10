@@ -96,6 +96,31 @@ a {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
+.welcomebox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  min-height: 420px;
+  width: min(90vw, 300px);
+  max-width: 100%;
+  box-sizing: border-box;
+  border-radius: 10px 0px 0px 10px;
+  background-color: var(--bg-panel);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.welcomebox h2,
+strong {
+  color: var(--text-main);
+  text-align: center;
+  margin: 0;
+}
+
+.welcomebox strong {
+  font-size: 2rem;
+}
+
 @media (max-width: 600px) {
   body {
     padding: 0.75rem;
