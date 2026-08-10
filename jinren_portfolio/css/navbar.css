@@ -1,0 +1,26 @@
+/* =========================================================
+   Added this to fix the navbar responsive issue on mobile.
+   ========================================================= */
+
+:root {
+  --gd-navbar-h: 4rem;
+}
+
+/* Give the navbar a fixed, predictable height instead of one
+   that just grows from its padding. */
+.navbar {
+  height: var(--gd-navbar-h);
+  padding: 0 1.25rem;
+}
+
+/* Dock the portfolio nav directly under the navbar on mobile
+   instead of colliding with it at the same top:0 position. */
+.site-nav {
+  top: var(--gd-navbar-h);
+}
+
+/* Keep the sidebar drawer from overflowing on very narrow
+   screens (it was a fixed 320px regardless of viewport). */
+.sidebar {
+  max-width: 85vw;
+}
