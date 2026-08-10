@@ -67,12 +67,17 @@ body::before {
 
 .nav-links {
     list-style: none;
-    padding: 0;
+    padding: 0 1rem;
     margin: 0;
     display: flex;
     overflow-x: auto;
     gap: 1.5rem;
     white-space: nowrap;
+}
+
+.nav-links::after {
+    content: '';
+    padding-right: 1.5rem; 
 }
 
 .nav-links::-webkit-scrollbar {
@@ -93,7 +98,8 @@ body::before {
 }
 
 .nav-links a:hover,
-.nav-links a:focus {
+.nav-links a:focus,
+.nav-links a.active {
     color: var(--accent);
     opacity: 1;
     border-bottom: 2px solid var(--accent);
@@ -107,12 +113,21 @@ body::before {
         background-color: transparent;
         border-bottom: none;
         padding: 0;
+        align-self: flex-start;
+        height: max-content; 
     }
 
     .nav-links {
         display: block;
         border-right: 2px solid var(--border-color);
         white-space: normal;
+        padding: 0;
+        max-height: calc(100vh - 140px);
+        overflow-y: auto;
+    }
+
+    .nav-links::after {
+        display: none; 
     }
 
     .nav-links li {
@@ -123,10 +138,12 @@ body::before {
 
     .nav-links a {
         border-bottom: none;
+        display: block;
     }
 
     .nav-links a:hover,
-    .nav-links a:focus {
+    .nav-links a:focus,
+    .nav-links a.active {
         border-bottom: none;
         border-right: 2px solid var(--accent);
         padding-right: 0.8rem;
@@ -269,7 +286,7 @@ body::before {
     }
 }
 
-/* --- 07. SKILLS --- */
+/* --- 07. COMPETENCIES --- */
 .skills-grid {
     display: grid;
     grid-template-columns: 1fr;
