@@ -1,3 +1,4 @@
+/* Global page styles */
 html {
     scroll-behavior: smooth;
 }
@@ -16,6 +17,7 @@ body::before {
     pointer-events: none;
 }
 
+/* Main layout */
 .doc-layout-container {
     max-width: 1200px;
     margin: 3rem auto;
@@ -79,6 +81,7 @@ body::before {
     scroll-margin-top: 100px; 
 }
 
+/* Section headings */
 .section-header {
     display: flex;
     align-items: baseline;
@@ -103,6 +106,7 @@ body::before {
     margin: 0;
 }
 
+/* About section */
 .about-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -202,6 +206,7 @@ body::before {
     font-weight: 600;
 }
 
+/* Skills and projects */
 .skills-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -317,6 +322,7 @@ body::before {
     opacity: 0.8;
 }
 
+/* Timeline and actions */
 .timeline {
     border-left: 2px solid var(--accent);
     padding-left: 1.5rem;
@@ -395,6 +401,7 @@ body::before {
 .contact-table a:hover {
     text-decoration: underline;
 }
+/* Print styles */
 @media print {
     * {
         -webkit-print-color-adjust: exact !important;
