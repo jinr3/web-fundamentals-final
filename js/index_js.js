@@ -1,35 +1,4 @@
-// --- 1. Sidebar & Theme Logic ---
-const menuBtn = document.getElementById("menuBtn");
-const closeBtn = document.getElementById("closeBtn");
-const sideMenu = document.getElementById("sideMenu");
-const themeToggle = document.getElementById("themeToggle");
-const body = document.body;
-
-// Open/Close Sidebar
-if (menuBtn)
-  menuBtn.addEventListener("click", () => sideMenu.classList.add("open"));
-if (closeBtn)
-  closeBtn.addEventListener("click", () => sideMenu.classList.remove("open"));
-
-// LocalStorage Theme logic
-if (localStorage.getItem("theme") === "light") {
-  body.classList.add("light-mode");
-  if (themeToggle) themeToggle.checked = true;
-}
-
-if (themeToggle) {
-  themeToggle.addEventListener("change", () => {
-    if (themeToggle.checked) {
-      body.classList.add("light-mode");
-      localStorage.setItem("theme", "light");
-    } else {
-      body.classList.remove("light-mode");
-      localStorage.setItem("theme", "dark");
-    }
-  });
-}
-
-// --- 2. Master Game Data Array ---
+// --- Master Game Data Array ---
 const gamesData = [
   {
     id: "black-myth",
@@ -108,7 +77,7 @@ const gamesData = [
   },
 ];
 
-// --- 3. Single Page Application (SPA) Logic ---
+// --- Single Page Application (SPA) Logic ---
 const gamesGrid = document.getElementById("gamesGrid");
 const gameInfoWrapper = document.getElementById("gameInfoWrapper");
 

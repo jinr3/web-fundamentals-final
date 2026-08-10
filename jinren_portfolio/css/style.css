@@ -29,9 +29,12 @@
 }
 
 /* =========================================================
-   Dark theme — toggled via [data-theme="white"] on <html>
+   Light theme — toggled via body.light-mode, the same class
+   js/theme.js applies site-wide (was previously its own
+   separate [data-theme="white"] attribute mechanism, which
+   is what caused the toggle conflicts).
    ========================================================= */
-:root[data-theme="white"] {
+body.light-mode {
   --paper: #eef2f6;
   --paper-tint: #ffffff;
   --ink: #12202b;

@@ -14,7 +14,7 @@
      every component built on them is automatically print-safe,
      regardless of which theme was active on screen. */
   :root,
-  :root[data-theme="dark"] {
+  body.light-mode {
     --paper: #ffffff;
     --paper-tint: #ffffff;
     --ink: #111111;

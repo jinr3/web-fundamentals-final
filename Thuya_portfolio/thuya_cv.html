@@ -1,290 +1,366 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Thuyaganapathy | GameDrop Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/index_css.css">
-    <link rel="stylesheet" href="thuya_cv.css">
-</head>
-<body>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/index_css.css" />
+    <link rel="stylesheet" href="thuya_cv.css" />
+  </head>
+  <body>
     <!-- Global Navigation -->
     <nav class="navbar">
-        <button id="menuBtn" class="nav__toggle">☰</button>
-        <a href="../index.html" class="brand-logo">GAMEDROP</a>
-        <div style="width: 24px;"></div>
+      <button id="menuBtn" class="nav__toggle">☰</button>
+      <a href="../index.html" class="brand-logo">GAMEDROP</a>
+      <div style="width: 24px"></div>
     </nav>
 
     <!-- Sidebar Menu -->
     <aside id="sideMenu" class="sidebar">
-        <div class="sidebar__header">
-            <button id="closeBtn" class="nav__toggle">✕</button>
-            <div class="brand-logo">GAMEDROP</div>
+      <div class="sidebar__header">
+        <button id="closeBtn" class="nav__toggle">✕</button>
+        <div class="brand-logo">GAMEDROP</div>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="../index.html">Home</a>
+        <a href="../pages/about_us.html">About Us</a>
+        <a href="../pages/account.html">Account</a>
+        <a href="thuya_cv.html" class="active">My Portfolio</a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <div class="theme-switch-wrapper">
+          <label class="theme-switch">
+            <input type="checkbox" id="themeToggle" aria-label="Toggle Theme" />
+            <span class="slider"></span>
+          </label>
         </div>
-        <nav class="sidebar__nav">
-            <a href="../index.html">Home</a>
-            <a href="../pages/about_us.html">About Us</a>
-            <a href="../pages/account.html">Account</a>
-            <a href="thuya_cv.html" class="active">My Portfolio</a>
-        </nav>
-        
-        <div class="sidebar__footer">
-            <div class="theme-switch-wrapper">
-                <label class="theme-switch">
-                    <input type="checkbox" id="themeToggle" aria-label="Toggle Theme">
-                    <span class="slider"></span>
-                </label>
-            </div>
-        </div>
+      </div>
     </aside>
 
     <!-- Portfolio Main Layout -->
     <main class="doc-layout-container">
-        
-        <div class="doc-main-content">
-            
-            <!-- Section 01: Profile -->
-            <section id="profile" class="doc-section">
-                <div class="section-header">
-                    <span class="sec-num">// 01.</span>
-                    <h2 class="sec-title">PROFILE</h2>
+      <div class="doc-main-content">
+        <!-- Section 01: Profile -->
+        <section id="profile" class="doc-section">
+          <div class="section-header">
+            <span class="sec-num">// 01.</span>
+            <h2 class="sec-title">PROFILE</h2>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-image-container">
+              <div class="about-image-wrapper">
+                <img
+                  src="../images/Picture3.png"
+                  alt="Thuyaganapathy A/L Rajan"
+                  class="about-img"
+                />
+              </div>
+            </div>
+            <div class="about-text">
+              <p>
+                As a Software Engineering undergrad, my primary goal is
+                engineering web applications that are robust and frictionless.
+                While I started with a purely functional mindset, I've
+                discovered a real passion for refining the visual details. My
+                academic and personal projects heavily emphasize front-end
+                architecture, writing modular code, and crafting user
+                experiences that feel entirely natural.
+              </p>
+              <p>
+                I thrive in collaborative environments and strongly believe that
+                a project isn't complete without clear documentation. Right now,
+                I'm bridging the gap into full-stack development, ensuring that
+                everything I build remains highly accessible and strictly
+                adheres to modern web standards.
+              </p>
+            </div>
+          </div>
+
+          <table class="info-table">
+            <tbody>
+              <tr>
+                <td class="col-label">Name</td>
+                <td class="col-data">Thuyaganapathy A/L Rajan</td>
+              </tr>
+              <tr>
+                <td class="col-label">Year</td>
+                <td class="col-data">
+                  1st Year, Bachelor of Software Engineering (Hons)
+                </td>
+              </tr>
+              <tr>
+                <td class="col-label">Track</td>
+                <td class="col-data">Software Engineering</td>
+              </tr>
+              <tr>
+                <td class="col-label">Interests</td>
+                <td class="col-data">
+                  Game Development, Animation, Front-end, Accessibility,
+                  Developer Experience, User Experience, 3D Modeling
+                </td>
+              </tr>
+              <tr>
+                <td class="col-label">Status</td>
+                <td class="col-data status-open">Open to internships</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Section 02: Competencies -->
+        <section id="competencies" class="doc-section">
+          <div class="section-header">
+            <span class="sec-num">// 02.</span>
+            <h2 class="sec-title">SKILLS</h2>
+          </div>
+
+          <div class="skills-grid">
+            <div class="skills-column">
+              <h3 class="skills-col-title">LANGUAGES</h3>
+
+              <div class="skill-row">
+                <div class="skill-info">
+                  <span>HTML & CSS</span>
+                  <span>80</span>
                 </div>
-                
-                <div class="about-grid">
-                    <div class="about-image-container">
-                        <div class="about-image-wrapper">
-                            <img src="../images/Picture3.png" alt="Thuyaganapathy A/L Rajan" class="about-img">
-                        </div>
-                    </div>
-                    <div class="about-text">
-                        <p>As a Software Engineering undergrad, my primary goal is engineering web applications that are robust and frictionless. While I started with a purely functional mindset, I've discovered a real passion for refining the visual details. My academic and personal projects heavily emphasize front-end architecture, writing modular code, and crafting user experiences that feel entirely natural.</p>
-                        <p>I thrive in collaborative environments and strongly believe that a project isn't complete without clear documentation. Right now, I'm bridging the gap into full-stack development, ensuring that everything I build remains highly accessible and strictly adheres to modern web standards.</p>
-                    </div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="--target-width: 80%"></div>
                 </div>
+              </div>
 
-                <table class="info-table">
-                    <tbody>
-                        <tr>
-                            <td class="col-label">Name</td>
-                            <td class="col-data">Thuyaganapathy A/L Rajan</td>
-                        </tr>
-                        <tr>
-                            <td class="col-label">Year</td>
-                            <td class="col-data">1st Year, Bachelor of Software Engineering (Hons)</td>
-                        </tr>
-                        <tr>
-                            <td class="col-label">Track</td>
-                            <td class="col-data">Software Engineering</td>
-                        </tr>
-                        <tr>
-                            <td class="col-label">Interests</td>
-                            <td class="col-data">Game Development, Animation, Front-end, Accessibility, Developer Experience, User Experience, 3D Modeling </td>
-                        </tr>
-                        <tr>
-                            <td class="col-label">Status</td>
-                            <td class="col-data status-open">Open to internships</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
-
-            <!-- Section 02: Competencies -->
-            <section id="competencies" class="doc-section">
-                <div class="section-header">
-                    <span class="sec-num">// 02.</span>
-                    <h2 class="sec-title">SKILLS</h2>
+              <div class="skill-row">
+                <div class="skill-info">
+                  <span>Python</span>
+                  <span>80</span>
                 </div>
-
-                <div class="skills-grid">
-                    <div class="skills-column">
-                        <h3 class="skills-col-title">LANGUAGES</h3>
-                        
-                        <div class="skill-row">
-                            <div class="skill-info">
-                                <span>HTML & CSS</span>
-                                <span>80</span>
-                            </div>
-                            <div class="skill-track"><div class="skill-fill" style="--target-width: 80%;"></div></div>
-                        </div>
-
-                        <div class="skill-row">
-                            <div class="skill-info">
-                                <span>Python</span>
-                                <span>80</span>
-                            </div>
-                            <div class="skill-track"><div class="skill-fill" style="--target-width: 80%;"></div></div>
-                        </div>
-
-                        <div class="skill-row">
-                            <div class="skill-info">
-                                <span>Java</span>
-                                <span>60</span>
-                            </div>
-                            <div class="skill-track"><div class="skill-fill" style="--target-width: 60%;"></div></div>
-                        </div>
-
-                        <div class="skill-row">
-                            <div class="skill-info">
-                                <span>JavaScript</span>
-                                <span>50</span>
-                            </div>
-                            <div class="skill-track"><div class="skill-fill" style="--target-width: 50%;"></div></div>
-                        </div>
-                    </div>
-
-                    <div class="skills-column">
-                        <h3 class="skills-col-title">TOOLS & PLATFORMS</h3>
-                        
-                        <div class="skill-row">
-                            <div class="skill-info">
-                                <span>Git & GitHub</span>
-                                <span>80</span>
-                            </div>
-                            <div class="skill-track"><div class="skill-fill" style="--target-width: 80%;"></div></div>
-                        </div>
-
-                        <div class="skill-row">
-                            <div class="skill-info">
-                                <span>Chrome Developer Tools</span>
-                                <span>85</span>
-                            </div>
-                            <div class="skill-track"><div class="skill-fill" style="--target-width: 85%;"></div></div>
-                        </div>
-
-                        <div class="skill-row">
-                            <div class="skill-info">
-                                <span>VS Code</span>
-                                <span>85</span>
-                            </div>
-                            <div class="skill-track"><div class="skill-fill" style="--target-width: 85%;"></div></div>
-                        </div>
-                    </div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="--target-width: 80%"></div>
                 </div>
-            </section>
+              </div>
 
-            <!-- Section 03: Showcase -->
-            <section id="showcase" class="doc-section">
-                <div class="section-header">
-                    <span class="sec-num">// 03.</span>
-                    <h2 class="sec-title">SHOWCASE</h2>
+              <div class="skill-row">
+                <div class="skill-info">
+                  <span>Java</span>
+                  <span>60</span>
                 </div>
-
-                <div class="projects-grid">
-                    <div class="project-card">
-                        <span class="project-tag">Module-01</span>
-                        <h3 class="project-name">GAMEDROP STOREFRONT</h3>
-                        <p class="project-desc">GameDrop is a custom digital storefront created by my three-person team from the ground up. To really push our technical limits, we made a strict rule against using any modern web frameworks or shortcuts. Every line of HTML, CSS, and vanilla JavaScript was written entirely by hand. Figuring out how to handle dynamic product catalogs, client-side logic, and complex responsive grid systems on our own gave us a massive appreciation for how the core web actually operates.</p>
-                        <p class="project-role">Responsible Pages: <strong>Main Storefront, Games, Reviews, Theme Toggle</strong></p>
-                        <div class="tech-tags">
-                            <span>HTML</span><span>CSS</span><span>JavaScript</span>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <span class="project-tag">Module-02</span>
-                        <h3 class="project-name">SYSTEM DOCUMENTATION CV</h3>
-                        <p class="project-desc">This website is my final, individual project for the Web Fundamentals module, structured to serve as an interactive, professional resume. Just like our main storefront, I coded this completely from scratch without leaning on any external UI libraries. It acts as a practical demonstration of my front-end skill set—specifically showcasing fluid CSS Grid and Flexbox layouts, custom UI animations, and a tailored print stylesheet that flawlessly converts the live web page into a perfectly formatted, physical paper CV when downloaded.</p>
-                        <br>
-                        <div class="tech-tags">
-                            <span>HTML</span><span>CSS</span>
-                        </div>
-                    </div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="--target-width: 60%"></div>
                 </div>
-            </section>
+              </div>
 
-            <!-- Section 04: Academics -->
-            <section id="academics" class="doc-section">
-                <div class="section-header">
-                    <span class="sec-num">// 04.</span>
-                    <h2 class="sec-title">ACADEMICS</h2>
+              <div class="skill-row">
+                <div class="skill-info">
+                  <span>JavaScript</span>
+                  <span>50</span>
                 </div>
-
-                <div class="timeline">
-                    <div class="timeline-item" style="margin-bottom: 2.5rem;">
-                        <span class="time-date">Apr 2026 — Present</span>
-                        <h3 class="time-title">BACHELOR IN SOFTWARE ENGINEERING (HONS)</h3>
-                        <p class="time-subtitle">Sunway University · Faculty of Engineering and Technology</p>
-                        <p class="time-desc">
-                            <em>Activities and societies:</em> Sunway Tech Club<br>
-                            <em>Skills:</em> HTML, CSS, JavaScript, Python, Java
-                        </p>
-                    </div>
-
-                    <div class="timeline-item">
-                        <span class="time-date">Apr 2025 — Apr 2026</span>
-                        <h3 class="time-title">FOUNDATION IN ARTS (FIA)</h3>
-                        <p class="time-subtitle">Sunway College</p>
-                        <p class="time-desc">
-                            <em>CGPA:</em> 3.94<br>
-                            <em>Skills:</em> Java<br>
-                            <em>Activities and societies:</em> Sunway Tech Club
-                        </p>
-                    </div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="--target-width: 50%"></div>
                 </div>
-            </section>
+              </div>
+            </div>
 
-            <!-- Section 05: Document Export -->
-            <section id="export" class="doc-section">
-                <div class="section-header">
-                    <span class="sec-num">// 05.</span>
-                    <h2 class="sec-title">DOCUMENT EXPORT</h2>
+            <div class="skills-column">
+              <h3 class="skills-col-title">TOOLS & PLATFORMS</h3>
+
+              <div class="skill-row">
+                <div class="skill-info">
+                  <span>Git & GitHub</span>
+                  <span>80</span>
                 </div>
-                
-                <div class="export-container">
-                    <button class="btn print-action-btn" onclick="window.print()">Print / Save as PDF</button>
-                    <p class="export-note">
-                        "Thanks so much for taking the time to check out my portfolio. If you'd like to save a copy for your records, just hit the button above to print or download it as a PDF. I've set up a custom print layout so it formats nicely and looks clean on paper."<br>
-                        <br>
-                        <strong>- Thuyaganapathy</strong>
-                    </p>
+                <div class="skill-track">
+                  <div class="skill-fill" style="--target-width: 80%"></div>
                 </div>
-            </section>
+              </div>
 
-            <!-- Section 06: Contact -->
-            <section id="connect" class="doc-section" style="margin-bottom: 5rem;">
-                <div class="section-header">
-                    <span class="sec-num">// 06.</span>
-                    <h2 class="sec-title">CONTACT</h2>
+              <div class="skill-row">
+                <div class="skill-info">
+                  <span>Chrome Developer Tools</span>
+                  <span>85</span>
                 </div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="--target-width: 85%"></div>
+                </div>
+              </div>
 
-                <table class="info-table contact-table">
-                    <tbody>
-                        <tr>
-                            <td class="col-label">Email</td>
-                            <td class="col-data"><a href="mailto:25051624@imail.sunway.edu.my">25051624@imail.sunway.edu.my</a></td>
-                        </tr>
-                        <tr>
-                            <td class="col-label">GitHub</td>
-                            <td class="col-data"><a href="https://github.com/Thtech10">github.com/Thtech10</a></td>
-                        </tr>
-                        <tr>
-                            <td class="col-label">LinkedIn</td>
-                            <td class="col-data"><a href="https://www.linkedin.com/in/thuyaganapathy-rajan-980613399">in/thuyaganapathy-rajan-980613399</a></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
+              <div class="skill-row">
+                <div class="skill-info">
+                  <span>VS Code</span>
+                  <span>85</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="--target-width: 85%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        </div>
+        <!-- Section 03: Showcase -->
+        <section id="showcase" class="doc-section">
+          <div class="section-header">
+            <span class="sec-num">// 03.</span>
+            <h2 class="sec-title">SHOWCASE</h2>
+          </div>
 
-        <!-- Sticky Navigation (Right-Aligned) -->
-        <nav class="doc-right-nav">
-            <ul class="nav-links">
-                <li><a href="#profile">Profile</a></li>
-                <li><a href="#competencies">Skills</a></li>
-                <li><a href="#showcase">Showcase</a></li>
-                <li><a href="#academics">Academics</a></li>
-                <li><a href="#export">Export</a></li>
-                <li><a href="#connect">Contact</a></li>
-            </ul>
-        </nav>
+          <div class="projects-grid">
+            <div class="project-card">
+              <span class="project-tag">Module-01</span>
+              <h3 class="project-name">GAMEDROP STOREFRONT</h3>
+              <p class="project-desc">
+                GameDrop is a custom digital storefront created by my
+                three-person team from the ground up. To really push our
+                technical limits, we made a strict rule against using any modern
+                web frameworks or shortcuts. Every line of HTML, CSS, and
+                vanilla JavaScript was written entirely by hand. Figuring out
+                how to handle dynamic product catalogs, client-side logic, and
+                complex responsive grid systems on our own gave us a massive
+                appreciation for how the core web actually operates.
+              </p>
+              <p class="project-role">
+                Responsible Pages:
+                <strong>Main Storefront, Games, Reviews, Theme Toggle</strong>
+              </p>
+              <div class="tech-tags">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+            </div>
 
+            <div class="project-card">
+              <span class="project-tag">Module-02</span>
+              <h3 class="project-name">SYSTEM DOCUMENTATION CV</h3>
+              <p class="project-desc">
+                This website is my final, individual project for the Web
+                Fundamentals module, structured to serve as an interactive,
+                professional resume. Just like our main storefront, I coded this
+                completely from scratch without leaning on any external UI
+                libraries. It acts as a practical demonstration of my front-end
+                skill set—specifically showcasing fluid CSS Grid and Flexbox
+                layouts, custom UI animations, and a tailored print stylesheet
+                that flawlessly converts the live web page into a perfectly
+                formatted, physical paper CV when downloaded.
+              </p>
+              <br />
+              <div class="tech-tags"><span>HTML</span><span>CSS</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 04: Academics -->
+        <section id="academics" class="doc-section">
+          <div class="section-header">
+            <span class="sec-num">// 04.</span>
+            <h2 class="sec-title">ACADEMICS</h2>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item" style="margin-bottom: 2.5rem">
+              <span class="time-date">Apr 2026 — Present</span>
+              <h3 class="time-title">
+                BACHELOR IN SOFTWARE ENGINEERING (HONS)
+              </h3>
+              <p class="time-subtitle">
+                Sunway University · Faculty of Engineering and Technology
+              </p>
+              <p class="time-desc">
+                <em>Activities and societies:</em> Sunway Tech Club<br />
+                <em>Skills:</em> HTML, CSS, JavaScript, Python, Java
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <span class="time-date">Apr 2025 — Apr 2026</span>
+              <h3 class="time-title">FOUNDATION IN ARTS (FIA)</h3>
+              <p class="time-subtitle">Sunway College</p>
+              <p class="time-desc">
+                <em>CGPA:</em> 3.94<br />
+                <em>Skills:</em> Java<br />
+                <em>Activities and societies:</em> Sunway Tech Club
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 05: Document Export -->
+        <section id="export" class="doc-section">
+          <div class="section-header">
+            <span class="sec-num">// 05.</span>
+            <h2 class="sec-title">DOCUMENT EXPORT</h2>
+          </div>
+
+          <div class="export-container">
+            <button class="btn print-action-btn" onclick="window.print()">
+              Print / Save as PDF
+            </button>
+            <p class="export-note">
+              "Thanks so much for taking the time to check out my portfolio. If
+              you'd like to save a copy for your records, just hit the button
+              above to print or download it as a PDF. I've set up a custom print
+              layout so it formats nicely and looks clean on paper."<br />
+              <br />
+              <strong>- Thuyaganapathy</strong>
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 06: Contact -->
+        <section id="connect" class="doc-section" style="margin-bottom: 5rem">
+          <div class="section-header">
+            <span class="sec-num">// 06.</span>
+            <h2 class="sec-title">CONTACT</h2>
+          </div>
+
+          <table class="info-table contact-table">
+            <tbody>
+              <tr>
+                <td class="col-label">Email</td>
+                <td class="col-data">
+                  <a href="mailto:25051624@imail.sunway.edu.my"
+                    >25051624@imail.sunway.edu.my</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="col-label">GitHub</td>
+                <td class="col-data">
+                  <a href="https://github.com/Thtech10">github.com/Thtech10</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-label">LinkedIn</td>
+                <td class="col-data">
+                  <a
+                    href="https://www.linkedin.com/in/thuyaganapathy-rajan-980613399"
+                    >in/thuyaganapathy-rajan-980613399</a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- Sticky Navigation (Right-Aligned) -->
+      <nav class="doc-right-nav">
+        <ul class="nav-links">
+          <li><a href="#profile">Profile</a></li>
+          <li><a href="#competencies">Skills</a></li>
+          <li><a href="#showcase">Showcase</a></li>
+          <li><a href="#academics">Academics</a></li>
+          <li><a href="#export">Export</a></li>
+          <li><a href="#connect">Contact</a></li>
+        </ul>
+      </nav>
     </main>
 
     <script src="../js/index_js.js"></script>
-</body>
+    <script src="../js/theme.js"></script>
+  </body>
 </html>
