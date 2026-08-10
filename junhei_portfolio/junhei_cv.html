@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choy Jun Hei | GameDrop</title>
+
+  <!-- Same two fonts as the main site: Orbitron for headings, Exo 2 for
+       body text. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/junhei_portfolio/css/junhei_cv.css">
+  <link rel="stylesheet" href="/junhei_portfolio/css/junhei_print.css" media="print">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <button id="menuBtn" class="nav__toggle">☰</button>
+    <a href="../index.html" class="brand-logo">GAMEDROP</a>
+  </nav>
+
+  <!-- Sidebar menu -->
+  <aside id="sideMenu" class="sidebar">
+    <div class="sidebar__header">
+      <button id="closeBtn" class="nav__toggle">✕</button>
+      <div class="brand-logo">GAMEDROP</div>
+    </div>
+    <nav class="sidebar__nav">
+      <a href="../index.html">Home</a>
+      <a href="../pages/about_us.html">About Us</a>
+      <a href="../pages/account.html">Account</a>
+      <a href="junhei_cv.html" class="active">My Portfolio</a>
+    </nav>
+
+    <!-- Theme toggle, same style as the main site -->
+    <div class="sidebar__footer">
+      <label class="theme-switch">
+        <input type="checkbox" id="themeToggle">
+        <span class="slider"></span>
+      </label>
+      <small>&copy; 2026 GameDrop</small>
+    </div>
+  </aside>
+
+  <main class="container">
+
+    <!-- Intro -->
+    <section class="hero">
+      <h1>Choy Jun Hei</h1>
+      <p class="role">Interactive JavaScript Engineer</p>
+      <button id="downloadCv" class="btn">Download CV</button>
+    </section>
+
+    <!-- About -->
+    <section class="section">
+      <h2>About Me</h2>
+      <p>
+        I'm an aspiring software engineering student looking to create useful applications for the world. 
+        I enjoy understanding how complex systems work and applying logical, data-driven approaches to solve real-world problems.
+        On the GameDrop project I worked
+        on the product catalogue (search, filter, and sort) and the
+        Interactive Review Module — the star rating and review box on the
+        game details page. 
+      </p>
+    </section>
+
+    <!-- Skills -->
+    <section class="section">
+      <h2>Skills</h2>
+
+      <div class="skill">
+        <p>HTML &amp; CSS 85%</p>
+        <div class="bar"><div class="bar-fill" style="width: 85%;"></div></div>
+      </div>
+
+      <div class="skill">
+        <p>Javascript 75%</p>
+        <div class="bar"><div class="bar-fill" style="width: 75%;"></div></div>
+      </div>
+
+      <div class="skill">
+        <p>Debugging 70%</p>
+        <div class="bar"><div class="bar-fill" style="width: 70%;"></div></div>
+      </div>
+
+      <div class="skill">
+        <p>Git 55%</p>
+        <div class="bar"><div class="bar-fill" style="width: 55%;"></div></div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section">
+      <h2>Projects</h2>
+
+      <div class="project">
+        <h3>GameDrop</h3>
+        <p>
+          A game storefront website built with plain HTML, CSS, and
+          JavaScript. My part was the game catalogue (search/filter/sort)
+          and the review system (star rating + written review, saved with
+          localStorage).
+        </p>
+      </div>
+
+      <div class="project">
+        <h3>Prolink</h3>
+        <p>A player-matchmaking and rank-boosting platform that connects gamers looking to team up, find teammates, or play together.</p>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section">
+      <h2>Education</h2>
+  
+      <p>Bachelor of Software Engineering, Sunway University, 2025 - Present</p>
+      <p>Stella Maris International School 2017 - 2021</p>
+      <p>SJK(C) Mun Choong 2010 - 2016</p>
+    </section>
+
+    <!-- Contact -->
+    <section class="section">
+      <h2>Contact</h2>
+      <p><a href="mailto:junhey04@gmail.com">junhey04@gmail.com</a></p>
+      <p><a href="https://github.com/Akii0426" target="_blank" rel="noopener">github.com/Akii0426</a></p>
+      <p><a href="https://www.linkedin.com/in/jun-hei-a9616b268/" target="_blank" rel="noopener">linkedin.com/in/jun-hei-a9616b268</a></p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 Choy Jun Hei</p>
+  </footer>
+
+  <script src="/junhei_portfolio/js/junhei_cv.js"></script>
+</body>
+</html>

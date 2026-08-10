@@ -1,0 +1,19 @@
+/* Print styles — used when the "Download CV" button opens the print dialog */
+@media print {
+  .navbar, .sidebar, .btn {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .section {
+    border-bottom: 1px solid #ccc;
+  }
+  .bar {
+    border: 1px solid #000 !important;
+  }
+  a {
+    color: #000 !important;
+  }
+}
