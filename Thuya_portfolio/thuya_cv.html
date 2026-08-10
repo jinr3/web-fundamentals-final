@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thuyaganapathy | GameDrop</title>
+    <title>Thuyaganapathy | GameDrop Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Orbitron:wght@700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/index_css.css">
     <link rel="stylesheet" href="thuya_cv.css">
 </head>
 <body>
 
-    <!-- Main navigation -->
+    <!-- Global Navigation -->
     <nav class="navbar">
         <button id="menuBtn" class="nav__toggle">☰</button>
         <a href="../index.html" class="brand-logo">GAMEDROP</a>
         <div style="width: 24px;"></div>
     </nav>
 
-    <!-- Side menu -->
+    <!-- Sidebar Menu -->
     <aside id="sideMenu" class="sidebar">
         <div class="sidebar__header">
             <button id="closeBtn" class="nav__toggle">✕</button>
@@ -27,9 +27,9 @@
         </div>
         <nav class="sidebar__nav">
             <a href="../index.html">Home</a>
-            <a href="../pages/about_us.html">About Us</a>
-            <a href="../pages/account.html">Account</a>
-            <a href="#" class="active">My Portfolio</a>
+            <a href="about_us.html">About Us</a>
+            <a href="account.html">Account</a>
+            <a href="portfolio.html" class="active">My Portfolio</a>
         </nav>
         
         <div class="sidebar__footer">
@@ -42,33 +42,36 @@
         </div>
     </aside>
 
-    <!-- Main CV content -->
+    <!-- Portfolio Main Layout -->
     <main class="doc-layout-container">
         
         <div class="doc-main-content">
             
-            <!-- About section -->
-            <section id="about" class="doc-section">
+            <!-- Section 01: Profile -->
+            <section id="profile" class="doc-section">
                 <div class="section-header">
-                    <span class="sec-num">SEC. 01</span>
-                    <h2 class="sec-title">ABOUT ME</h2>
+                    <span class="sec-num">// 01.</span>
+                    <h2 class="sec-title">PROFILE</h2>
                 </div>
                 
                 <div class="about-grid">
                     <div class="about-image-container">
-                        <!-- Creative photo wrapper -->
                         <div class="about-image-wrapper">
-                            <img src="../images/Picture3.png" alt="Thuyaganapathy" class="about-img">
+                            <img src="../images/Picture3.png" alt="Thuyaganapathy A/L Rajan" class="about-img">
                         </div>
                     </div>
                     <div class="about-text">
-                        <p>I'm a software engineering student focused on building web apps that just work smoothly, though I'll admit I've grown to really enjoy the polishing stage too. Most of my coursework and projects focus on front-end design, clean structure, and making interfaces super intuitive for anyone using them.</p>
-                        <p>I enjoy working in teams, I treat documentation as an important part of finishing a job, and I'm currently expanding toward full-stack development while keeping a strong focus on accessibility and web standards.</p>
+                        <p>As a Software Engineering undergrad, my primary goal is engineering web applications that are robust and frictionless. While I started with a purely functional mindset, I've discovered a real passion for refining the visual details. My academic and personal projects heavily emphasize front-end architecture, writing modular code, and crafting user experiences that feel entirely natural.</p>
+                        <p>I thrive in collaborative environments and strongly believe that a project isn't complete without clear documentation. Right now, I'm bridging the gap into full-stack development, ensuring that everything I build remains highly accessible and strictly adheres to modern web standards.</p>
                     </div>
                 </div>
 
                 <table class="info-table">
                     <tbody>
+                        <tr>
+                            <td class="col-label">Name</td>
+                            <td class="col-data">Thuyaganapathy A/L Rajan</td>
+                        </tr>
                         <tr>
                             <td class="col-label">Year</td>
                             <td class="col-data">1st Year, Bachelor of Software Engineering (Hons)</td>
@@ -89,11 +92,11 @@
                 </table>
             </section>
 
-            <!-- Skills section -->
-            <section id="skills" class="doc-section">
+            <!-- Section 02: Competencies -->
+            <section id="competencies" class="doc-section">
                 <div class="section-header">
-                    <span class="sec-num">SEC. 02</span>
-                    <h2 class="sec-title">TECHNICAL SKILLS</h2>
+                    <span class="sec-num">// 02.</span>
+                    <h2 class="sec-title">SKILLS</h2>
                 </div>
 
                 <div class="skills-grid">
@@ -163,41 +166,41 @@
                 </div>
             </section>
 
-            <!-- Project highlights -->
-            <section id="projects" class="doc-section">
+            <!-- Section 03: Showcase -->
+            <section id="showcase" class="doc-section">
                 <div class="section-header">
-                    <span class="sec-num">SEC. 03</span>
-                    <h2 class="sec-title">SELECTED PROJECTS</h2>
+                    <span class="sec-num">// 03.</span>
+                    <h2 class="sec-title">SHOWCASE</h2>
                 </div>
 
                 <div class="projects-grid">
                     <div class="project-card">
-                        <span class="project-tag">Project-01</span>
-                        <h3 class="project-name">GAMEDROP</h3>
-                        <p class="project-desc">GameDrop is a group project where three of us set out to build a fully functional game storefront from scratch. We wanted to genuinely challenge ourselves, so we deliberately skipped modern frameworks and shortcuts, building everything using plain HTML, CSS, and JavaScript. Putting together everything from client-side authentication to responsive grid layouts and dynamic catalogues gave us a much deeper, hands-on understanding of how native web technologies work under the hood.</p>
-                        <p class="project-role">Responsible Pages: <strong>Main Storefront, Games, Reviews, Theme toggle</strong></p>
+                        <span class="project-tag">Module-01</span>
+                        <h3 class="project-name">GAMEDROP STOREFRONT</h3>
+                        <p class="project-desc">GameDrop is a custom digital storefront created by my three-person team from the ground up. To really push our technical limits, we made a strict rule against using any modern web frameworks or shortcuts. Every line of HTML, CSS, and vanilla JavaScript was written entirely by hand. Figuring out how to handle dynamic product catalogs, client-side logic, and complex responsive grid systems on our own gave us a massive appreciation for how the core web actually operates.</p>
+                        <p class="project-role">Responsible Pages: <strong>Main Storefront, Games, Reviews, Theme Toggle</strong></p>
                         <div class="tech-tags">
                             <span>HTML</span><span>CSS</span><span>JavaScript</span>
                         </div>
                     </div>
 
                     <div class="project-card">
-                        <span class="project-tag">Project-02</span>
-                        <h3 class="project-name">PERSONAL PORTFOLIO PAGE</h3>
-                        <p class="project-desc">I'm a front-end developer and student researcher. This site is my individual portfolio submission for our Web Fundamentals module. I designed it to act like a real, professional digital resume, and I built the whole thing completely from scratch without relying on any external frameworks. It's essentially a hands-on showcase of what I've learned using advanced CSS Grid and Flexbox, pure CSS animations, and a custom print stylesheet so that if you print or save it, it formats right into a clean, professional paper resume.</p>
+                        <span class="project-tag">Module-02</span>
+                        <h3 class="project-name">SYSTEM DOCUMENTATION CV</h3>
+                        <p class="project-desc">This website is my final, individual project for the Web Fundamentals module, structured to serve as an interactive, professional resume. Just like our main storefront, I coded this completely from scratch without leaning on any external UI libraries. It acts as a practical demonstration of my front-end skill set—specifically showcasing fluid CSS Grid and Flexbox layouts, custom UI animations, and a tailored print stylesheet that flawlessly converts the live web page into a perfectly formatted, physical paper CV when downloaded.</p>
                         <br>
                         <div class="tech-tags">
-                            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                            <span>HTML</span><span>CSS</span>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Education timeline -->
-            <section id="education" class="doc-section">
+            <!-- Section 04: Academics -->
+            <section id="academics" class="doc-section">
                 <div class="section-header">
-                    <span class="sec-num">SEC. 04</span>
-                    <h2 class="sec-title">EDUCATION</h2>
+                    <span class="sec-num">// 04.</span>
+                    <h2 class="sec-title">ACADEMICS</h2>
                 </div>
 
                 <div class="timeline">
@@ -224,10 +227,10 @@
                 </div>
             </section>
 
-            <!-- Export / print section -->
+            <!-- Section 05: Document Export -->
             <section id="export" class="doc-section">
                 <div class="section-header">
-                    <span class="sec-num">SEC. 05</span>
+                    <span class="sec-num">// 05.</span>
                     <h2 class="sec-title">DOCUMENT EXPORT</h2>
                 </div>
                 
@@ -235,15 +238,16 @@
                     <button class="btn print-action-btn" onclick="window.print()">Print / Save as PDF</button>
                     <p class="export-note">
                         "Thanks so much for taking the time to check out my portfolio. If you'd like to save a copy for your records, just hit the button above to print or download it as a PDF. I've set up a custom print layout so it formats nicely and looks clean on paper."<br>
-                        - Thuyaganapathy
+                        <br>
+                        <strong>- Thuyaganapathy</strong>
                     </p>
                 </div>
             </section>
 
-            <!-- Contact details -->
-            <section id="contact" class="doc-section" style="margin-bottom: 5rem;">
+            <!-- Section 06: Contact -->
+            <section id="connect" class="doc-section" style="margin-bottom: 5rem;">
                 <div class="section-header">
-                    <span class="sec-num">SEC. 06</span>
+                    <span class="sec-num">// 06.</span>
                     <h2 class="sec-title">CONTACT</h2>
                 </div>
 
@@ -267,14 +271,15 @@
 
         </div>
 
-        <!-- Right-side section navigation -->
+        <!-- Sticky Navigation (Right-Aligned) -->
         <nav class="doc-right-nav">
             <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#profile">Profile</a></li>
+                <li><a href="#competencies">Skills</a></li>
+                <li><a href="#showcase">Showcase</a></li>
+                <li><a href="#academics">Academics</a></li>
+                <li><a href="#export">Export</a></li>
+                <li><a href="#connect">Contact</a></li>
             </ul>
         </nav>
 
@@ -282,4 +287,4 @@
 
     <script src="../js/index_js.js"></script>
 </body>
-</html> 
+</html>
